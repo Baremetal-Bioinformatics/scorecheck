@@ -1,0 +1,12 @@
+// Static hosting for site/ on Cloudflare. There is no Worker code and no backend.
+// Deploys run from Cloudflare's Git integration on main, not from a local machine.
+{
+  "name": "scorecheck-site",
+  "compatibility_date": "2026-10-23",
+  "assets": { "directory": "./site" },
+  "routes": [
+    { "pattern": "scorecheck.baremetalbio.dev", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

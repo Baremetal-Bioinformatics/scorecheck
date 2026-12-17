@@ -1,0 +1,22 @@
+accession,year,doi,title,query,decision,reason
+CTX/C8351,2024,10.6019/tol.pgs-calculator-w.2024.00001.1,Calculating polygenic scores with the Polygenic Score Catalog Calculator,AB,exclude,training
+PPR/PPR859861,2024,10.1101/2024.05.29.24307783,The Polygenic Score Catalog: new functionality and tools to enable FAIR research,AB,retain,catalog methods
+PPR/PPR1280816,2026,10.64898/2026.07.16.26358236,Genetic sensitivity analysis: estimating genetic confounding and environmentally mediated genetic effects using multiple exposures,A,exclude,confounding application
+MED/36105883,2022,10.1016/j.xhgg.2022.100136,Identifying and correcting for misspecifications in GWAS summary statistics and polygenic scores.,A,retain,summary statistics QC
+PPR/PPR304535,2021,10.1101/2021.03.29.437510,Identifying and correcting for misspecifications in GWAS summary statistics and polygenic scores,A,link,MED/36105883
+MED/34270693,2021,10.1093/bioinformatics/btab522,"quincunx: an R package to query, download and wrangle PGS Catalog data.",A,retain,file access
+PPR/PPR286509,2021,10.1101/2021.02.19.431997,"quincunx: an R package to query, download and wrangle PGS Catalog data",A,link,MED/34270693
+PPR/PPR1333589,2026,10.64898/2026.09.28.755102,"Whole-catalog reference distributions for reading one person’s polygenic scores, built by an agent-optimized GPU scorer",B,retain,scoring parity
+PPR/PPR1300439,2026,10.64898/2026.08.12.743994,From Data Curation to Risk Reporting: A Pipeline for Polygenic Risk Scores,B,retain,curation pipeline
+PPR/PPR1240313,2026,10.64898/2026.05.26.26353801,Association of a polygenic risk score with coronary atherosclerotic burden in clinical CT angiograms,B,exclude,association study
+MED/42272542,2026,10.1093/nargab/lqag056,PolyGenie: a reproducible Nextflow pipeline for phenome-wide association studies using polygenic risk scores.,B,retain,phenome pipeline
+MED/41068909,2025,10.1186/s13073-025-01539-0,STREAM-PRS: a multi-tool pipeline for streamlining polygenic risk score computation.,B,retain,multi-tool computation
+PPR/PPR1080893,2025,10.1101/2025.09.05.674501,PolyGenie: a reproducible Nextflow pipeline for phenome-wide association studies using polygenic risk scores,B,link,MED/42272542
+MED/39959831,2025,10.7717/peerj.18973,PGSXplorer: an integrated nextflow pipeline for comprehensive quality control and polygenic score model development.,B,retain,genotype QC
+MED/37223852,2023,10.1007/s11883-023-01104-3,Implementing Reporting Standards for Polygenic Risk Scores for Atherosclerotic Cardiovascular Disease.,B,retain,reporting implementation
+PPR/PPR654512,2023,10.1101/2023.05.03.539305,GARSA: An integrative pipeline for genome wide association studies and polygenic risk score inference in admixed human populations,B,retain,GWAS pipeline
+MED/33692554,2021,10.1038/s41586-021-03243-6,Improving reporting standards for polygenic scores in risk prediction studies.,B,retain,reporting standards
+PPR/PPR159991,2020,10.1101/2020.04.23.20077099,Improving reporting standards for polygenic scores in risk prediction studies,B,link,MED/33692554
+MED/33538426,2021,10.1097/mol.0000000000000733,The need for polygenic score reporting standards in evidence-based practice: lipid genetics use case.,B,retain,reporting commentary
+MED/33692568,2021,10.1038/s41588-021-00783-5,The Polygenic Score Catalog as an open database for reproducibility and systematic evaluation.,B,retain,catalog infrastructure
+PPR/PPR166646,2020,10.1101/2020.05.20.20108217,The Polygenic Score Catalog: an open database for reproducibility and systematic evaluation,B,link,MED/33692568

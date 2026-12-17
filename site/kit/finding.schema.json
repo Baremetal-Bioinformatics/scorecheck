@@ -1,0 +1,646 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "scorecheck.finding.v1"
+    },
+    "benchmark_sha256": {
+      "type": "string",
+      "const": "de6d4ad43838e4cb85679805454cc06751fd63d075654b5608144e5dddbe79d0"
+    },
+    "case": {
+      "type": "string",
+      "enum": [
+        "terms-01",
+        "build-01",
+        "alleles-01",
+        "counts-01",
+        "edits-01",
+        "alleles-02",
+        "position-text-01"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "independent-code",
+        "agent-assisted",
+        "kit-replay"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "reproduced",
+        "disputed",
+        "unresolved"
+      ]
+    },
+    "observed": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "evidence_summary": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 800
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "schema",
+    "benchmark_sha256",
+    "case",
+    "method",
+    "verdict",
+    "observed",
+    "evidence_ids",
+    "evidence_summary",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "case": {
+          "const": "terms-01"
+        },
+        "observed": {
+          "properties": {
+            "m1": {
+              "enum": [
+                "same",
+                "extra",
+                "absent"
+              ]
+            },
+            "m2": {
+              "enum": [
+                "same",
+                "extra",
+                "absent"
+              ]
+            },
+            "m3": {
+              "enum": [
+                "same",
+                "extra",
+                "absent"
+              ]
+            },
+            "m4": {
+              "enum": [
+                "same",
+                "extra",
+                "absent"
+              ]
+            }
+          },
+          "required": [
+            "m1",
+            "m2",
+            "m3",
+            "m4"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ids": {
+          "items": {
+            "enum": [
+              "m1",
+              "m2",
+              "m3",
+              "m4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "case": {
+          "const": "build-01"
+        },
+        "observed": {
+          "properties": {
+            "p1": {
+              "enum": [
+                "37",
+                "38",
+                "neither",
+                "uninformative"
+              ]
+            },
+            "p2": {
+              "enum": [
+                "37",
+                "38",
+                "neither",
+                "uninformative"
+              ]
+            },
+            "p3": {
+              "enum": [
+                "37",
+                "38",
+                "neither",
+                "uninformative"
+              ]
+            },
+            "p4": {
+              "enum": [
+                "37",
+                "38",
+                "neither",
+                "uninformative"
+              ]
+            },
+            "p5": {
+              "enum": [
+                "37",
+                "38",
+                "neither",
+                "uninformative"
+              ]
+            },
+            "p6": {
+              "enum": [
+                "37",
+                "38",
+                "neither",
+                "uninformative"
+              ]
+            }
+          },
+          "required": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ids": {
+          "items": {
+            "enum": [
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "case": {
+          "const": "alleles-01"
+        },
+        "observed": {
+          "properties": {
+            "rs1736339795": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            },
+            "rs4493936": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            },
+            "rs944796": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            },
+            "rs1949941870": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            }
+          },
+          "required": [
+            "rs1736339795",
+            "rs4493936",
+            "rs944796",
+            "rs1949941870"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ids": {
+          "items": {
+            "enum": [
+              "rs1736339795",
+              "rs4493936",
+              "rs944796",
+              "rs1949941870"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "case": {
+          "const": "counts-01"
+        },
+        "observed": {
+          "properties": {
+            "c1": {
+              "enum": [
+                "agree",
+                "inventory",
+                "header",
+                "both",
+                "unassessed"
+              ]
+            },
+            "c2": {
+              "enum": [
+                "agree",
+                "inventory",
+                "header",
+                "both",
+                "unassessed"
+              ]
+            },
+            "c3": {
+              "enum": [
+                "agree",
+                "inventory",
+                "header",
+                "both",
+                "unassessed"
+              ]
+            },
+            "c4": {
+              "enum": [
+                "agree",
+                "inventory",
+                "header",
+                "both",
+                "unassessed"
+              ]
+            },
+            "c5": {
+              "enum": [
+                "agree",
+                "inventory",
+                "header",
+                "both",
+                "unassessed"
+              ]
+            },
+            "c6": {
+              "enum": [
+                "agree",
+                "inventory",
+                "header",
+                "both",
+                "unassessed"
+              ]
+            }
+          },
+          "required": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ids": {
+          "items": {
+            "enum": [
+              "c1",
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c6"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "case": {
+          "const": "edits-01"
+        },
+        "observed": {
+          "properties": {
+            "e1": {
+              "enum": [
+                "equivalent",
+                "different",
+                "invalid"
+              ]
+            },
+            "e2": {
+              "enum": [
+                "equivalent",
+                "different",
+                "invalid"
+              ]
+            },
+            "e3": {
+              "enum": [
+                "equivalent",
+                "different",
+                "invalid"
+              ]
+            },
+            "e4": {
+              "enum": [
+                "equivalent",
+                "different",
+                "invalid"
+              ]
+            },
+            "e5": {
+              "enum": [
+                "equivalent",
+                "different",
+                "invalid"
+              ]
+            },
+            "e6": {
+              "enum": [
+                "equivalent",
+                "different",
+                "invalid"
+              ]
+            },
+            "e7": {
+              "enum": [
+                "equivalent",
+                "different",
+                "invalid"
+              ]
+            }
+          },
+          "required": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ids": {
+          "items": {
+            "enum": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "case": {
+          "const": "alleles-02"
+        },
+        "observed": {
+          "properties": {
+            "a1": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            },
+            "a2": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            },
+            "a3": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            },
+            "a4": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            },
+            "a5": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            },
+            "a6": {
+              "enum": [
+                "unassessed",
+                "different_class",
+                "compatible",
+                "complement_only",
+                "incompatible"
+              ]
+            }
+          },
+          "required": [
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ids": {
+          "items": {
+            "enum": [
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "case": {
+          "const": "position-text-01"
+        },
+        "observed": {
+          "properties": {
+            "x1": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            },
+            "x2": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            },
+            "x3": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            },
+            "x4": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            },
+            "x5": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            },
+            "x6": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            },
+            "x7": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            },
+            "x8": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            },
+            "x9": {
+              "enum": [
+                "identical",
+                "spelling",
+                "changed",
+                "invalid"
+              ]
+            }
+          },
+          "required": [
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5",
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_ids": {
+          "items": {
+            "enum": [
+              "x1",
+              "x2",
+              "x3",
+              "x4",
+              "x5",
+              "x6",
+              "x7",
+              "x8",
+              "x9"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "position-text-01",
+  "task": "position-text",
+  "title": "Coordinate spelling",
+  "kind": "synthetic",
+  "prompt": "Use positive one-based positions. A missing, nonfinite, fractional or nonpositive value is invalid. Otherwise label a numeric change first, then a spelling change at equal value, or an identical string.",
+  "labels": [
+    "identical",
+    "spelling",
+    "changed",
+    "invalid"
+  ],
+  "rows": [
+    {
+      "id": "x1",
+      "original": "12000000",
+      "mapped": "1.2e+07"
+    },
+    {
+      "id": "x2",
+      "original": "123",
+      "mapped": "123"
+    },
+    {
+      "id": "x3",
+      "original": "210",
+      "mapped": "2.11e2"
+    },
+    {
+      "id": "x4",
+      "original": "010",
+      "mapped": "10."
+    },
+    {
+      "id": "x5",
+      "original": "10",
+      "mapped": "10.01"
+    },
+    {
+      "id": "x6",
+      "original": "0",
+      "mapped": "0"
+    },
+    {
+      "id": "x7",
+      "original": "5",
+      "mapped": null
+    },
+    {
+      "id": "x8",
+      "original": "13",
+      "mapped": "NaN"
+    },
+    {
+      "id": "x9",
+      "original": "72000000",
+      "mapped": "72000000.000000001"
+    }
+  ]
+}

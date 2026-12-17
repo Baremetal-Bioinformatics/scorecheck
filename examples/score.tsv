@@ -1,0 +1,17 @@
+#pgs_id=DEMO
+#genome_build=GRCh37
+#weight_type=beta
+#variants_number=12
+rsID	chr_name	chr_position	effect_allele	other_allele	effect_weight
+test1	1	100	A	G	-0.12
+test2	2	100	A	G	-0.12
+test3	3	100	A	G	-0.12
+test4	4	100	A	G	-0.12
+test5	5	100	A	G	-0.12
+test6	6	100	A	G	-0.12
+test7	7	100	A	G	-0.12
+test8	8	100	A	G	-0.12
+test9	9	100	A	G	-0.12
+test10	10	100	A	G	-0.12
+test11	11	100	A	G	-0.12
+test12	12	100	A	G	-0.12

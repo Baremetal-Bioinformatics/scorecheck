@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 495" role="img" aria-labelledby="title desc"><title id="title">Rank changes under alternative scoring rules</title><desc id="desc">Profiles leaving the top 1,000 of 10,000 simulated scores after changing how terms are counted.</desc><rect width="940" height="495" fill="#f8fafc"/><g font-family="Arial, sans-serif" fill="#142f46">
+<text x="32" y="40" font-size="25" font-weight="700" fill="#142f46">Rank changes under alternative scoring rules</text>
+<text x="32" y="69" font-size="16" font-weight="400" fill="#142f46">Profiles leaving the top 1,000 of 10,000 simulated scores after changing how terms are counted.</text>
+<text x="32" y="112" font-size="15" font-weight="700" fill="#142f46">Score</text>
+<text x="164" y="112" font-size="15" font-weight="700" fill="#142f46">Change</text>
+<text x="360" y="112" font-size="15" font-weight="700" fill="#142f46">Exits at p = 0.25</text>
+<text x="778" y="112" font-size="15" font-weight="700" fill="#142f46">Range across p</text>
+<text x="32" y="149" font-size="16" font-weight="400" fill="#142f46">PGS000862</text>
+<text x="164" y="149" font-size="16" font-weight="400" fill="#142f46">Double × 1</text>
+<rect x="360" y="136" width="351.000" height="14" fill="#e1e9ef"/>
+<rect x="360" y="136" width="237.510" height="14" fill="#007b75"/>
+<text x="720" y="149" font-size="16" font-weight="700" fill="#142f46">203</text>
+<text x="778" y="149" font-size="16" font-weight="400" fill="#142f46">180–226</text>
+<text x="32" y="188" font-size="16" font-weight="400" fill="#142f46">PGS000177</text>
+<text x="164" y="188" font-size="16" font-weight="400" fill="#142f46">Double × 1</text>
+<rect x="360" y="175" width="351.000" height="14" fill="#e1e9ef"/>
+<rect x="360" y="175" width="32.760" height="14" fill="#007b75"/>
+<text x="720" y="188" font-size="16" font-weight="700" fill="#142f46">28</text>
+<text x="778" y="188" font-size="16" font-weight="400" fill="#142f46">18–28</text>
+<text x="32" y="227" font-size="16" font-weight="400" fill="#142f46">PGS000178</text>
+<text x="164" y="227" font-size="16" font-weight="400" fill="#142f46">Double × 1</text>
+<rect x="360" y="214" width="351.000" height="14" fill="#e1e9ef"/>
+<rect x="360" y="214" width="9.360" height="14" fill="#007b75"/>
+<text x="720" y="227" font-size="16" font-weight="700" fill="#142f46">8</text>
+<text x="778" y="227" font-size="16" font-weight="400" fill="#142f46">3–8</text>
+<text x="32" y="266" font-size="16" font-weight="400" fill="#142f46">PGS000181</text>
+<text x="164" y="266" font-size="16" font-weight="400" fill="#142f46">Double × 1</text>
+<rect x="360" y="253" width="351.000" height="14" fill="#e1e9ef"/>
+<rect x="360" y="253" width="12.870" height="14" fill="#007b75"/>
+<text x="720" y="266" font-size="16" font-weight="700" fill="#142f46">11</text>
+<text x="778" y="266" font-size="16" font-weight="400" fill="#142f46">8–11</text>
+<text x="32" y="305" font-size="16" font-weight="400" fill="#142f46">PGS002746</text>
+<text x="164" y="305" font-size="16" font-weight="400" fill="#142f46">Double × 369</text>
+<rect x="360" y="292" width="351.000" height="14" fill="#e1e9ef"/>
+<rect x="360" y="292" width="29.250" height="14" fill="#007b75"/>
+<text x="720" y="305" font-size="16" font-weight="700" fill="#142f46">25</text>
+<text x="778" y="305" font-size="16" font-weight="400" fill="#142f46">22–25</text>
+<text x="32" y="344" font-size="16" font-weight="400" fill="#142f46">PGS003850</text>
+<text x="164" y="344" font-size="16" font-weight="400" fill="#142f46">Omit × 18</text>
+<rect x="360" y="331" width="351.000" height="14" fill="#e1e9ef"/>
+<rect x="360" y="331" width="231.660" height="14" fill="#ab4c1c"/>
+<text x="720" y="344" font-size="16" font-weight="700" fill="#142f46">198</text>
+<text x="778" y="344" font-size="16" font-weight="400" fill="#142f46">189–199</text>
+<text x="32" y="383" font-size="16" font-weight="400" fill="#142f46">PGS003850</text>
+<text x="164" y="383" font-size="16" font-weight="400" fill="#142f46">Replace × 18</text>
+<rect x="360" y="370" width="351.000" height="14" fill="#e1e9ef"/>
+<rect x="360" y="370" width="315.900" height="14" fill="#ab4c1c"/>
+<text x="720" y="383" font-size="16" font-weight="700" fill="#142f46">270</text>
+<text x="778" y="383" font-size="16" font-weight="400" fill="#142f46">261–278</text>
+<text x="32" y="439" font-size="15" font-weight="400" fill="#142f46">Bars span 0–300 exits. Ranges use common allele frequencies of 0.05, 0.25 and 0.50.</text>
+<text x="32" y="465" font-size="15" font-weight="400" fill="#142f46">Independent simulated dosages. Ranges describe scenarios, without population or clinical interpretation.</text>
+</g></svg>

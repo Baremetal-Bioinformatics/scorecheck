@@ -1,0 +1,4 @@
+# Kit 1.0 stays in the repository as evidence but is not published.
+scorecheck-kit-1.0.zip
+__pycache__
+.DS_Store

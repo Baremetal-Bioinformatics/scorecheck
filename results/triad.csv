@@ -1,0 +1,4 @@
+id,kind,format,declared,observed,missing_weight_rows,sha256,url
+PGS019768,original,2.0,141,40,40,7c2b099b8eb6d82decc7354a68cba2b956bea717c66833cc89a0b42793804c08,https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS019768/ScoringFiles/PGS019768.txt.gz
+PGS019768,GRCh37,2.0,141,40,40,3acc621b9acc9e2b7a90f941abf9f9c4aaac2b90e097929c292c286b29856b27,https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS019768/ScoringFiles/Harmonized/PGS019768_hmPOS_GRCh37.txt.gz
+PGS019768,GRCh38,2.0,141,40,40,7eb6db32e1a7edfc977a9fe532fa260693b7a11e118b8dfd372f46572f4700d4,https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS019768/ScoringFiles/Harmonized/PGS019768_hmPOS_GRCh38.txt.gz

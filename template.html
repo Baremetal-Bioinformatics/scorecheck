@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Scorecheck · Direction review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#172b30;font:14px/1.5 system-ui,sans-serif}header{background:#102c33;color:white;padding:17px 4%;display:flex;align-items:center;gap:12px}header b{font-size:20px;letter-spacing:-.8px}header span{margin-left:auto;color:#b8d6d4}main{max-width:1600px;margin:auto;padding:30px 4%}h1,h2,p{margin:0 0 9px}h1{font-size:32px;letter-spacing:-1.3px}h2{letter-spacing:-.6px;font-size:22px}small,.muted{color:#526b70;font-size:12px}.row,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}.card,section,aside{background:white;border:1px solid #dce3e0;border-radius:12px;min-width:0}.card{padding:16px;text-align:left;cursor:pointer}.card strong{display:block;font-size:28px;line-height:1.25}.card.active{border-color:#008375;box-shadow:0 0 0 1px #008375}.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(340px,1fr);gap:18px;align-items:start}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #cad6d4;border-radius:7px;padding:8px 11px;background:white}button,select{cursor:pointer}button:hover{background:#ebf6f3}input{min-width:0;flex:1;width:180px}.tools{padding:15px}.scroll{overflow:auto;max-height:610px}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:13px}th,td{padding:12px 13px;border-bottom:1px solid #e8eeec}th{position:sticky;top:0;background:#eff3f1;color:#52656a;font-size:11px;z-index:1;text-transform:uppercase;letter-spacing:.5px}.mono,td:first-child{font:13px ui-monospace,monospace}tbody tr[data-i]{cursor:pointer}tr[data-i]:hover,tr.selected{background:#e8f6f3}tr.selected{box-shadow:inset 3px 0 #00776c}.pill{font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;color:#355d65;background:#edf1f4}.review{color:#a03822;background:#ffebe4}.below{color:#09685c;background:#def4ea}.sparse{color:#815611;background:#fff1d0}aside{padding:21px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #e0e8e5;margin:19px 0}a{color:#00796c}label{display:block;font-weight:600;margin:12px 0 5px}textarea{width:100%;resize:vertical}.bar{height:6px;background:#e2eae7;border-radius:8px;overflow:hidden;margin:5px 0 12px}.bar div{height:100%;background:#ce6043}.action{background:#086e64;color:white;border-color:#086e64}.action:hover{background:#02594f}summary{cursor:pointer;font-weight:600}details{margin:14px 0}footer{padding:12px 16px}aside td,aside th{padding:7px}aside .scroll{max-height:240px}#status{padding-top:4px} @media(max-width:970px){.layout{display:block}aside{margin-top:14px}.scroll{max-height:370px}.cards{grid-template-columns:repeat(3,1fr)}header span{font-size:11px}}@media(max-width:580px){.cards{grid-template-columns:1fr 1fr}.card{padding:11px}h1{font-size:26px}main{padding:20px 3%}header span{max-width:140px}}
+</style>
+<header><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24V12m8 7V4m8 23V15m8 4V8" stroke="#68e0c3" stroke-width="4" stroke-linecap="round"/></svg><b>Scorecheck</b><span>Local snapshot · @@DATE@@</span></header>
+<main><div class="row between"><div><h1>Score direction review</h1><p id="sub" class="muted"></p></div><div class="row"><label>Reviewer <input id="reviewer" placeholder="Reviewer ID" size="12"></label><button id="import">Import decisions</button><input type="file" id="file" hidden accept=".json"><button id="clear">Reset filters</button><button id="export" class="action">Export decisions ↓</button></div></div>
+<p id="feedback" role="status"></p><div class="cards" id="cards"></div>
+<div class="layout"><section><div class="tools"><input id="q" type="search" placeholder="Score, publication or DOI" aria-label="Search"><select id="trait" aria-label="Trait"><option value="">All traits</option></select><select id="type" aria-label="Screen result"><option value="">All outcomes</option><option value="review">Flagged</option><option value="below">Below threshold</option><option value="sparse">Sparse</option><option value="pending">Pending</option><option value="unavailable">Unavailable</option><option value="counts">Row mismatch</option></select><select id="decision" aria-label="Decision"><option value="">Any decision</option><option>Unreviewed</option><option>Investigate</option><option>Intentional</option><option>Discrepancy</option><option>Resolved</option></select></div>
+<div class="scroll" id="table"><table><thead><tr><th>Score</th><th>Trait</th><th>Primary</th><th>Inverse / N</th><th>Decision</th></tr></thead><tbody id="rows"></tbody></table></div><footer class="muted" id="foot"></footer></section><aside id="detail"></aside></div>
+<details><summary>Methods and limitations</summary><p>Primary screen counts aligned, non-palindromic, nonzero matches at reference P ≤ 5 × 10⁻⁸. At least 10 matches and ≥90% opposite signs trigger review. Below threshold can include local errors. Sparse means insufficient overlap. Orange bars show the fraction with opposite signs. Secondary tests cannot establish a publication error. Check trait direction, coding, versions and the original supplement. One marker per 1 Mb approximates regional thinning. GLGC releases share participants. Expanded matching permits missing original identifiers. Review notes stay in this browser where supported. Export to retain a copy.</p></details></main>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),labels={blinded:'Blinded',unavailable:'Unavailable',review:'Flagged',sparse:'Sparse',below:'Below threshold',pending:'Pending'},mismatch=d=>[d.original_checks,d.GRCh37_checks].some(v=>v?.includes("header_count="))||(d.observed&&+d.observed!==+d.declared)||(d.GRCh37_rows&&+d.GRCh37_rows!==+d.declared),choices=['Unreviewed','Investigate','Intentional','Discrepancy','Resolved','Verified agreement','Incompatible','Expected method difference','Unresolved'];
+const blind=data[0]?.primary==='blinded',storage='scorecheck.v2'+(blind?'.blind':'');
+let selected=null,events=[],saved=true;
+try{let old=JSON.parse(localStorage.getItem(storage)||'[]');if(Array.isArray(old))events=old}catch{saved=false}
+const reviewer=()=>$('reviewer').value.trim(),key=d=>d.result_id,
+historyFor=d=>events.filter(e=>e.result===key(d)),
+note=d=>historyFor(d).filter(e=>e.reviewer===reviewer()).at(-1)||{decision:'Unreviewed',text:''},
+pill=s=>'<span class="pill '+esc(s)+'">'+esc(labels[s]||s)+'</span>';
+function store(){try{localStorage.setItem(storage,JSON.stringify(events));saved=true}catch{saved=false}}
+$('reviewer').onchange=()=>draw();
+for(let c of choices.slice(5))$('decision').add(new Option(c,c));
+if(blind){$('type').hidden=true;$('cards').hidden=true;$('import').hidden=true}
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ try{
+  const entries=JSON.parse(await $('file').files[0].text());
+  const ids=new Set(data.map(key));
+  if(!Array.isArray(entries)||entries.some(e=>!ids.has(e.result)||!choices.includes(e.decision)||typeof e.reviewer!=='string'||!e.reviewer.trim()||typeof e.text!=='string'||typeof e.updated!=='string'))throw Error('Invalid or unrelated report');
+  const before=events.length,known=new Set(events.map(e=>JSON.stringify(e)));
+  for(let e of entries){let k=JSON.stringify(e);if(!known.has(k)){events.push(e);known.add(k)}}
+  store();draw();$('feedback').textContent=(events.length-before)+' decisions imported. '+(saved?'':'Memory only. Export before closing.')
+ }catch(e){$('feedback').textContent='Import rejected. '+e.message}
+ $('file').value=''
+};
+if(data[0]?.file_blind){
+ document.title=document.querySelector('h1').textContent='Independent file review';
+ document.querySelector('main > details p').textContent='Review original and harmonized rows independently. Record the intended scoring model, source table, discrepancies and any uncertainty. Save and export before comparing findings. Live links may differ from the archived snapshot.';
+}
+const files=data[0]?.protocol==='files/0.3';
+if(files){
+ document.title=document.querySelector('h1').textContent='Scoring file review';
+ document.querySelector('main > details p').textContent='Compare original and harmonized GRCh37 rows after excluding hm_ fields. Format only allows exact numeric equivalents and boolean capitalization. Position availability is reported separately. These checks cannot establish biological correctness.';
+ const headers=document.querySelectorAll('#table thead th');
+ headers[1].textContent='Comparison';headers[2].textContent='Checks';headers[3].textContent='Original / declared';
+ $('trait').options[0].text='All comparisons';$('trait').setAttribute('aria-label','Comparison');
+ $('q').placeholder='Score, publication or check';
+ labels.below='No flag';
+ $('type').replaceChildren(...[['','All outcomes'],['review','Flagged'],['below','No flag'],['counts','Row mismatch'],['pending','Incomplete']].map(([v,t])=>new Option(t,v)));
+}
+data.sort((a,b)=>['review','sparse','below','pending'].indexOf(a.primary)-['review','sparse','below','pending'].indexOf(b.primary)||a.id.localeCompare(b.id));
+for(let t of [...new Set(data.map(d=>d.trait))].sort())$('trait').add(new Option(t,t));
+$('sub').textContent=blind?'Blinded source review · record intended coding and citation before comparing results':data.filter(d=>d.primary!='pending').length+' of '+data.length+' processed · '+new Set(data.map(d=>d.publication).filter(Boolean)).size+' publications · '+(files?'original and GRCh37 pairs':'direction reports');
+function draw(){
+ let t=$('type').value,q=$('q').value.toLowerCase(),a=data.filter(d=>(!$('trait').value||d.trait==$('trait').value)&&[d.id,d.label,d.doi,d.publication].join(' ').toLowerCase().includes(q)&&(!$('decision').value||note(d).decision==$('decision').value));
+ $('cards').innerHTML=blind?'':[['','All reports'],['review','Flagged'],(files?['below','No flag']:['sparse','Sparse']),['counts','Row mismatch'],['pending','Pending']].map(([v,l])=>'<button class="card '+(v==t?'active':'')+'" data-type="'+v+'">'+l+'<strong>'+a.filter(d=>v=='counts'?mismatch(d):!v||v==d.primary).length+'</strong></button>').join('');
+ let b=a.filter(d=>t=='counts'?mismatch(d):!t||t==d.primary);if(!b.includes(selected))selected=b[0];
+ $('rows').innerHTML=b.map(d=>'<tr tabindex="0" class="'+(d==selected?'selected':'')+'" data-i="'+data.indexOf(d)+'"><td>'+esc(d.id)+(d.protocol?.endsWith('/coordinate')?' · coordinates':d.protocol?.endsWith('/primary')?' · strict':'')+'</td><td>'+esc(d.trait)+'</td><td>'+pill(d.primary)+'</td><td>'+(files?esc(d.original_rows||'—')+' / '+esc(d.declared):['pending','blinded','unavailable'].includes(d.primary)?'—':+d.primary_inverse+' / '+ +d.primary_n)+'</td><td>'+esc(note(d).decision)+'</td></tr>').join('');
+ $('foot').textContent=b.length+' reports shown · Select a row to inspect evidence';detail(selected)
+}
+function detail(d){
+ if(!d){$('detail').textContent='No matches. Adjust filters to see evidence.';return}
+ let h='<div class="row between"><h2>'+esc(d.id)+'</h2>'+pill(d.primary)+'</div><p>'+esc(files?d.trait:d.label)+'</p><p class="muted">'+esc(d.publication)+' '+esc(d.doi)+' '+esc(d.direction||'')+'</p>';
+ if(/^PGS\d+$/.test(d.id))h+='<a target="_blank" rel="noreferrer" href="https://www.pgscatalog.org/score/'+d.id+'/">Catalog record ↗</a>';
+ if((files||d.file_blind)&&/^PGS\d+$/.test(d.id)){
+  const base='https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/'+d.id+'/ScoringFiles/';
+  if(d.local_pairs)h+='<p><a href="'+d.id+'.original.gz" download>Pinned original</a> · <a href="'+d.id+'.GRCh37.gz" download>Pinned GRCh37</a></p>';
+  else h+='<p><a href="'+base+d.id+'.txt.gz">Live original</a> · <a href="'+base+'Harmonized/'+d.id+'_hmPOS_GRCh37.txt.gz">Live GRCh37</a></p>';
+ }
+ if(files){
+  for(const [k,name] of [['original','Original'],['GRCh37','GRCh37']]){
+   h+='<hr><b>'+name+'</b><p>'+esc(d[k+'_rows']||'—')+' rows · '+esc(d.declared)+' in inventory</p><p>'+esc(d[k+'_checks'].replaceAll('_',' ').replaceAll('|',' · '))+'</p>';
+   if(d[k+'_checks'].includes('header_count='))h+='<p>File header count differs from observed rows.</p>';
+   if(d[k+'_sha256'])h+='<details><summary>SHA-256</summary><code style="overflow-wrap:anywhere">'+esc(d[k+'_sha256'])+'</code></details>';
+  }
+  if(d.weight_changes)h+='<p>'+esc(d.weight_changes)+' weight differences in decimal values · '+esc(d.binary64_changes)+' differ as 64-bit floats · '+esc(d.sign_changes)+' change sign</p><p>Maximum absolute difference '+esc(d.max_abs_delta)+'</p>';
+  if(d.without_position)h+='<p>'+esc(d.without_position)+' rows lack a chromosome or a positive digits-only harmonized position</p>';
+ }else if(!blind){
+ h+='<p>'+esc(d.protocol)+' · '+esc(d.reference)+' '+esc(d.overlap)+'</p>';
+ if(d.protocol?.endsWith('/coordinate'))h+='<p><b>Exploratory only.</b> Position and alleles can agree at the wrong locus when an identifier is missing.</p>';
+ if(d.primary==='unavailable')h+='<b>No reference rsIDs available</b>';
+ h+='<hr><b>Direction checks</b><p class="muted">Opposite signs / matched sites</p>';
+ for(let [k,name] of [['primary','Primary'],['window','One per 1 Mb'],['older','GLGC 2010'],['expanded','Expanded']]){
+ if(!d[k]||['pending','unavailable'].includes(d[k]))continue;let n=+d[k+'_n'],i=+d[k+'_inverse'];h+='<div class="row between">'+name+' · '+esc(labels[d[k]])+'<b>'+i+' / '+n+'</b></div><div class="bar"><div style="width:'+(n?100*i/n:0)+'%"></div></div>'}
+ h+='<p class="muted">'+(d.observed?Number(d.observed).toLocaleString():'Awaiting file')+' observed · '+Number(d.declared).toLocaleString()+' declared</p>';
+ if(mismatch(d))h+='<b>Reconcile row count</b>';
+ if(d.exclusions)h+='<details><summary>Exclusions</summary>'+Object.entries(d.exclusions).map(([k,v])=>'<p>'+esc(k)+' · '+esc(v)+'</p>').join('')+'</details>';
+ if(d.evidence.length)h+='<details><summary>Variant evidence ('+d.evidence.length+' shown)</summary><div class="scroll"><table><thead><tr><th>Marker</th><th>EA</th><th>Weight</th><th>Aligned β</th></tr></thead><tbody>'+d.evidence.map(r=>'<tr><td>'+esc(r.rsID)+'</td><td>'+esc(r.allele)+'</td><td>'+esc(r.weight)+'</td><td>'+esc(r.aligned_beta)+'</td></tr>').join('')+'</tbody></table></div></details>';
+ }
+ const log=historyFor(d).filter(e=>!blind||e.reviewer===reviewer());
+ const latest=new Map(log.map(e=>[e.reviewer,e.decision]));
+ if(new Set(latest.values()).size>1)h+='<p><b>Reviewers disagree. Reconcile against source evidence.</b></p>';
+ if(log.length)h+='<details><summary>Review history ('+log.length+')</summary>'+log.map(e=>'<p>'+esc(e.reviewer)+' · '+esc(e.updated)+' · '+esc(e.decision)+'<br>'+esc(e.text)+'</p>').join('')+'</details>';
+ h+='<hr><label for="review">Reviewer decision</label><select id="review">'+choices.map(c=>'<option '+(c==note(d).decision?'selected':'')+'>'+c+'</option>').join('')+'</select><label for="memo">Notes</label><textarea rows="3" placeholder="Evidence, alternative explanation, next step…" id="memo">'+esc(note(d).text)+'</textarea><div id="status" class="muted">Stored locally · export to keep a copy</div>';
+ $('detail').innerHTML=h;
+ $('status').textContent='Enter a reviewer ID and save each decision. Export before closing.';
+ const button=document.createElement('button');button.id='save';button.textContent='Save decision';$('detail').append(button);
+ button.onclick=()=>{
+  const text=$('memo').value.trim(),decision=$('review').value;
+  if(!reviewer()||!text||decision==='Unreviewed'){$('status').textContent='Reviewer ID, decision and supporting notes required.';return}
+  events.push({result:key(d),id:d.id,reviewer:reviewer(),decision,text,updated:new Date().toISOString()});
+  store();draw();$('feedback').textContent=saved?'Decision saved locally.':'Memory only. Export before closing.'
+ };
+}
+$('rows').onclick=e=>{let r=e.target.closest('tr');if(r){selected=data[+r.dataset.i];draw();if(innerWidth<970)$('detail').scrollIntoView()}};$('rows').onkeydown=e=>{if(e.key=='Enter')e.target.click()};
+$('cards').onclick=e=>{let c=e.target.closest('button');if(c){$('type').value=c.dataset.type;draw()}};
+for(let id of ['q','trait','type','decision'])$(id).oninput=draw;
+$('clear').onclick=()=>{for(let id of ['q','trait','type','decision'])$(id).value='';draw()};
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(events.filter(e=>data.some(d=>key(d)===e.result)&&(!blind||e.reviewer===reviewer())),null,2)],{type:'application/json'}));a.download='scorecheck-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};draw()
+</script></html>

@@ -1,0 +1,3 @@
+id,status,detail,duplicate_groups,duplicate_rows,max_multiplicity,duplicate_nonzero
+PGS002746,reparsed,"n=513659, repeats=369, blank_allele=0, separator=0, agree",369,738,2,738
+PGS004640,reparsed,"n=107449, repeats=0, blank_allele=0, separator=0, agree",0,0,1,0

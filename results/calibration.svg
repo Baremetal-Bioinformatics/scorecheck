@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 416" role="img" aria-labelledby="title desc">
+<title id="title">Review workload and response to random sign flips</title>
+<desc id="desc">The family threshold increases expected new alerts and unmodified alerts versus pooling all eligible training publications. This development replay does not identify true errors.</desc>
+<rect width="980" height="416" fill="#fcfcf8"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#183643">
+<text x="28" y="38" font-size="26" font-weight="700">Calibration changes both detection and review workload</text>
+<text x="28" y="67" font-size="17" font-weight="400">22 development scores across 10 publications · equal weight per publication</text>
+<text x="28" y="114" font-size="16" font-weight="700">Threshold</text>
+<text x="245" y="114" font-size="16" font-weight="700">Unmodified alerts</text>
+<text x="600" y="114" font-size="16" font-weight="700">New alerts after 10% flips</text>
+<text x="28" y="151" font-size="16" font-weight="400">Model family</text>
+<rect x="245" y="137" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="245" y="137" width="30.3333" height="18" fill="#ad5528"/>
+<text x="517" y="151" font-size="16" font-weight="600">11.7%</text>
+<rect x="600" y="137" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="600" y="137" width="170.4007" height="18" fill="#087c77"/>
+<text x="872" y="151" font-size="16" font-weight="600">65.5%</text>
+<text x="28" y="190" font-size="16" font-weight="400">Pooled</text>
+<rect x="245" y="176" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="245" y="176" width="13.0000" height="18" fill="#ad5528"/>
+<text x="517" y="190" font-size="16" font-weight="600">5.0%</text>
+<rect x="600" y="176" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="600" y="176" width="65.4377" height="18" fill="#087c77"/>
+<text x="872" y="190" font-size="16" font-weight="600">25.2%</text>
+<text x="28" y="229" font-size="16" font-weight="400">Size-matched pool*</text>
+<rect x="245" y="215" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="245" y="215" width="40.7884" height="18" fill="#ad5528"/>
+<text x="517" y="229" font-size="16" font-weight="600">15.7%</text>
+<rect x="600" y="215" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="600" y="215" width="91.5582" height="18" fill="#087c77"/>
+<text x="872" y="229" font-size="16" font-weight="600">35.2%</text>
+<text x="28" y="268" font-size="16" font-weight="400">Fixed background</text>
+<rect x="245" y="254" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="245" y="254" width="0.0000" height="18" fill="#ad5528"/>
+<text x="517" y="268" font-size="16" font-weight="600">0.0%</text>
+<rect x="600" y="254" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="600" y="254" width="14.9329" height="18" fill="#087c77"/>
+<text x="872" y="268" font-size="16" font-weight="600">5.7%</text>
+<text x="28" y="307" font-size="16" font-weight="400">Historical 90%</text>
+<rect x="245" y="293" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="245" y="293" width="0.0000" height="18" fill="#ad5528"/>
+<text x="517" y="307" font-size="16" font-weight="600">0.0%</text>
+<rect x="600" y="293" width="260.0000" height="18" fill="#e7ebe8"/>
+<rect x="600" y="293" width="0.0000" height="18" fill="#087c77"/>
+<text x="872" y="307" font-size="16" font-weight="600">0.0%</text>
+<text x="28" y="357" font-size="15" font-weight="400">Both axes span 0–100%. New alerts require no alert before perturbation. Original cases lack truth labels.</text>
+<text x="28" y="386" font-size="15" font-weight="400">* Post hoc comparison with four training publications per fold, matching the model-family sample size.</text>
+</g></svg>

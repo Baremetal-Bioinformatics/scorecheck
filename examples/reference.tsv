@@ -1,0 +1,13 @@
+trait	build	rsID	chr	pos	effect_allele	other_allele	beta	p
+Demo	GRCh37	test1	1	100	A	G	0.12	1e-10
+Demo	GRCh37	test2	2	100	A	G	0.12	1e-10
+Demo	GRCh37	test3	3	100	A	G	0.12	1e-10
+Demo	GRCh37	test4	4	100	A	G	0.12	1e-10
+Demo	GRCh37	test5	5	100	A	G	0.12	1e-10
+Demo	GRCh37	test6	6	100	A	G	0.12	1e-10
+Demo	GRCh37	test7	7	100	A	G	0.12	1e-10
+Demo	GRCh37	test8	8	100	A	G	0.12	1e-10
+Demo	GRCh37	test9	9	100	A	G	0.12	1e-10
+Demo	GRCh37	test10	10	100	A	G	0.12	1e-10
+Demo	GRCh37	test11	11	100	A	G	0.12	1e-10
+Demo	GRCh37	test12	12	100	A	G	0.12	1e-10

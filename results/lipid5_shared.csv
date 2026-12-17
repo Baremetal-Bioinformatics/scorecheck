@@ -1,0 +1,7 @@
+first,second,usable,same_allele,same_freq,complementary_freq
+HDL,LDL,40,40,40,0
+HDL,TG,108,108,108,0
+HDL,TC,85,85,85,0
+LDL,TG,59,59,59,0
+LDL,TC,434,434,434,1
+TG,TC,95,95,95,0

@@ -1,0 +1,464 @@
+{
+  "version": "0.9.0",
+  "cases": [
+    {
+      "id": "terms-01",
+      "task": "multiplicity",
+      "title": "Repeated score terms",
+      "kind": "synthetic",
+      "prompt": "Compare the file term count with the source specification for each synthetic marker. Equal counts do not imply biological correctness.",
+      "labels": [
+        "same",
+        "extra",
+        "absent"
+      ],
+      "rows": [
+        {
+          "id": "m1",
+          "source": 1,
+          "file": 2
+        },
+        {
+          "id": "m2",
+          "source": 2,
+          "file": 2
+        },
+        {
+          "id": "m3",
+          "source": 1,
+          "file": 0
+        },
+        {
+          "id": "m4",
+          "source": 1,
+          "file": 1
+        }
+      ]
+    },
+    {
+      "id": "build-01",
+      "task": "position",
+      "title": "Assembly contrasts",
+      "kind": "synthetic",
+      "prompt": "Classify the reported one-based position against two mappings. A missing reported position, missing mapping or identical mappings are uninformative. Otherwise use the matching assembly or neither.",
+      "labels": [
+        "37",
+        "38",
+        "neither",
+        "uninformative"
+      ],
+      "rows": [
+        {
+          "id": "p1",
+          "reported": 101,
+          "grch37": 101,
+          "grch38": 151
+        },
+        {
+          "id": "p2",
+          "reported": 201,
+          "grch37": 202,
+          "grch38": 201
+        },
+        {
+          "id": "p3",
+          "reported": 301,
+          "grch37": 300,
+          "grch38": 302
+        },
+        {
+          "id": "p4",
+          "reported": 401,
+          "grch37": 401,
+          "grch38": 401
+        },
+        {
+          "id": "p5",
+          "reported": 501,
+          "grch37": null,
+          "grch38": 501
+        },
+        {
+          "id": "p6",
+          "reported": null,
+          "grch37": 601,
+          "grch38": 602
+        }
+      ]
+    },
+    {
+      "id": "alleles-01",
+      "task": "alleles",
+      "title": "Position and allele agreement",
+      "kind": "public extract",
+      "prompt": "Review four selected PGS004912 rows. For single-base references, prioritize missing pairs, then a non-single-base reported allele, direct subset, complement subset, or incompatibility. The reference field is an unordered allele set. This is a selected reconstruction, not a blind test.",
+      "labels": [
+        "unassessed",
+        "different_class",
+        "compatible",
+        "complement_only",
+        "incompatible"
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11170922/",
+      "table": "S10",
+      "rows": [
+        {
+          "id": "rs1736339795",
+          "reported": [
+            "G",
+            "GT"
+          ],
+          "reference": [
+            "A",
+            "C"
+          ],
+          "record_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/1736339795",
+          "record_sha256": "857810ed165a2672d9c8f491c25490cbc641a27248fca1a598c43d20a843b895"
+        },
+        {
+          "id": "rs4493936",
+          "reported": [
+            "T",
+            "C"
+          ],
+          "reference": [
+            "C",
+            "T"
+          ],
+          "record_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/4493936",
+          "record_sha256": "bb176fe7c4e9d7def2f43bb37d29fb3e8d96b2c58a943927c1c5b387eb95049f"
+        },
+        {
+          "id": "rs944796",
+          "reported": [
+            "T",
+            "C"
+          ],
+          "reference": [
+            "C",
+            "G"
+          ],
+          "record_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/944796",
+          "record_sha256": "c8c2b73dd0cfe58e0a91ef715d959999c341929972a8df1d438f45f9de6a6711"
+        },
+        {
+          "id": "rs1949941870",
+          "reported": [
+            "T",
+            "TA"
+          ],
+          "reference": [
+            "A",
+            "C"
+          ],
+          "record_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/1949941870",
+          "record_sha256": "88acebbd8ded019b5b317900d2bab38e4f3000dfc59542c9a1dd5bb50edf39b4"
+        }
+      ]
+    },
+    {
+      "id": "counts-01",
+      "task": "counts",
+      "title": "Header and inventory counts",
+      "kind": "synthetic",
+      "prompt": "Compare observed rows with the inventory and file header. Label the sources that disagree with the observed count. Missing counts are unassessed.",
+      "labels": [
+        "agree",
+        "inventory",
+        "header",
+        "both",
+        "unassessed"
+      ],
+      "rows": [
+        {
+          "id": "c1",
+          "inventory": 9,
+          "header": 9,
+          "observed": 9
+        },
+        {
+          "id": "c2",
+          "inventory": 9,
+          "header": 10,
+          "observed": 9
+        },
+        {
+          "id": "c3",
+          "inventory": 9,
+          "header": 10,
+          "observed": 10
+        },
+        {
+          "id": "c4",
+          "inventory": 10,
+          "header": 10,
+          "observed": 9
+        },
+        {
+          "id": "c5",
+          "inventory": 9,
+          "header": null,
+          "observed": 9
+        },
+        {
+          "id": "c6",
+          "inventory": 0,
+          "header": 0,
+          "observed": 0
+        }
+      ]
+    },
+    {
+      "id": "edits-01",
+      "task": "edits",
+      "title": "Shifted sequence edits",
+      "kind": "synthetic",
+      "prompt": "Apply each edit separately to the same reference string. Offsets are zero-based. An empty string inserts or deletes bases. A reference mismatch or out-of-bounds edit makes the pair invalid. Otherwise compare the complete resulting sequences.",
+      "labels": [
+        "equivalent",
+        "different",
+        "invalid"
+      ],
+      "rows": [
+        {
+          "id": "e1",
+          "dna": "CAAAG",
+          "left": [
+            1,
+            "A",
+            ""
+          ],
+          "right": [
+            3,
+            "A",
+            ""
+          ]
+        },
+        {
+          "id": "e2",
+          "dna": "CAAAG",
+          "left": [
+            1,
+            "",
+            "A"
+          ],
+          "right": [
+            3,
+            "A",
+            ""
+          ]
+        },
+        {
+          "id": "e3",
+          "dna": "CAAAG",
+          "left": [
+            1,
+            "T",
+            ""
+          ],
+          "right": [
+            2,
+            "A",
+            ""
+          ]
+        },
+        {
+          "id": "e4",
+          "dna": "ATATG",
+          "left": [
+            0,
+            "AT",
+            ""
+          ],
+          "right": [
+            2,
+            "AT",
+            ""
+          ]
+        },
+        {
+          "id": "e5",
+          "dna": "CTAG",
+          "left": [
+            1,
+            "T",
+            "C"
+          ],
+          "right": [
+            2,
+            "A",
+            "C"
+          ]
+        },
+        {
+          "id": "e6",
+          "dna": "AG",
+          "left": [
+            2,
+            "",
+            "T"
+          ],
+          "right": [
+            1,
+            "G",
+            "GT"
+          ]
+        },
+        {
+          "id": "e7",
+          "dna": "CT",
+          "left": [
+            3,
+            "",
+            "A"
+          ],
+          "right": [
+            1,
+            "T",
+            "TA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alleles-02",
+      "task": "alleles",
+      "title": "Strand and missing alleles",
+      "kind": "synthetic",
+      "prompt": "For a missing pair or reference choose unassessed. Then check for longer reported alleles, direct subset, complement subset or incompatibility, in that order. A match cannot establish dosage direction.",
+      "labels": [
+        "unassessed",
+        "different_class",
+        "compatible",
+        "complement_only",
+        "incompatible"
+      ],
+      "rows": [
+        {
+          "id": "a1",
+          "reported": [],
+          "reference": [
+            "A",
+            "G"
+          ]
+        },
+        {
+          "id": "a2",
+          "reported": [
+            "T",
+            "G"
+          ],
+          "reference": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "id": "a3",
+          "reported": [
+            "A",
+            "T"
+          ],
+          "reference": [
+            "A",
+            "T"
+          ]
+        },
+        {
+          "id": "a4",
+          "reported": [
+            "T",
+            "C"
+          ],
+          "reference": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "id": "a5",
+          "reported": [
+            "A",
+            "AG"
+          ],
+          "reference": [
+            "A",
+            "G"
+          ]
+        },
+        {
+          "id": "a6",
+          "reported": [
+            "G",
+            "A"
+          ],
+          "reference": [
+            "C",
+            "G",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "position-text-01",
+      "task": "position-text",
+      "title": "Coordinate spelling",
+      "kind": "synthetic",
+      "prompt": "Use positive one-based positions. A missing, nonfinite, fractional or nonpositive value is invalid. Otherwise label a numeric change first, then a spelling change at equal value, or an identical string.",
+      "labels": [
+        "identical",
+        "spelling",
+        "changed",
+        "invalid"
+      ],
+      "rows": [
+        {
+          "id": "x1",
+          "original": "12000000",
+          "mapped": "1.2e+07"
+        },
+        {
+          "id": "x2",
+          "original": "123",
+          "mapped": "123"
+        },
+        {
+          "id": "x3",
+          "original": "210",
+          "mapped": "2.11e2"
+        },
+        {
+          "id": "x4",
+          "original": "010",
+          "mapped": "10."
+        },
+        {
+          "id": "x5",
+          "original": "10",
+          "mapped": "10.01"
+        },
+        {
+          "id": "x6",
+          "original": "0",
+          "mapped": "0"
+        },
+        {
+          "id": "x7",
+          "original": "5",
+          "mapped": null
+        },
+        {
+          "id": "x8",
+          "original": "13",
+          "mapped": "NaN"
+        },
+        {
+          "id": "x9",
+          "original": "72000000",
+          "mapped": "72000000.000000001"
+        }
+      ]
+    }
+  ]
+}

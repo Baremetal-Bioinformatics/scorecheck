@@ -1,0 +1,112 @@
+{
+  "id": "edits-01",
+  "task": "edits",
+  "title": "Shifted sequence edits",
+  "kind": "synthetic",
+  "prompt": "Apply each edit separately to the same reference string. Offsets are zero-based. An empty string inserts or deletes bases. A reference mismatch or out-of-bounds edit makes the pair invalid. Otherwise compare the complete resulting sequences.",
+  "labels": [
+    "equivalent",
+    "different",
+    "invalid"
+  ],
+  "rows": [
+    {
+      "id": "e1",
+      "dna": "CAAAG",
+      "left": [
+        1,
+        "A",
+        ""
+      ],
+      "right": [
+        3,
+        "A",
+        ""
+      ]
+    },
+    {
+      "id": "e2",
+      "dna": "CAAAG",
+      "left": [
+        1,
+        "",
+        "A"
+      ],
+      "right": [
+        3,
+        "A",
+        ""
+      ]
+    },
+    {
+      "id": "e3",
+      "dna": "CAAAG",
+      "left": [
+        1,
+        "T",
+        ""
+      ],
+      "right": [
+        2,
+        "A",
+        ""
+      ]
+    },
+    {
+      "id": "e4",
+      "dna": "ATATG",
+      "left": [
+        0,
+        "AT",
+        ""
+      ],
+      "right": [
+        2,
+        "AT",
+        ""
+      ]
+    },
+    {
+      "id": "e5",
+      "dna": "CTAG",
+      "left": [
+        1,
+        "T",
+        "C"
+      ],
+      "right": [
+        2,
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "e6",
+      "dna": "AG",
+      "left": [
+        2,
+        "",
+        "T"
+      ],
+      "right": [
+        1,
+        "G",
+        "GT"
+      ]
+    },
+    {
+      "id": "e7",
+      "dna": "CT",
+      "left": [
+        3,
+        "",
+        "A"
+      ],
+      "right": [
+        1,
+        "T",
+        "TA"
+      ]
+    }
+  ]
+}

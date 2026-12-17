@@ -1,0 +1,52 @@
+{
+  "id": "counts-01",
+  "task": "counts",
+  "title": "Header and inventory counts",
+  "kind": "synthetic",
+  "prompt": "Compare observed rows with the inventory and file header. Label the sources that disagree with the observed count. Missing counts are unassessed.",
+  "labels": [
+    "agree",
+    "inventory",
+    "header",
+    "both",
+    "unassessed"
+  ],
+  "rows": [
+    {
+      "id": "c1",
+      "inventory": 9,
+      "header": 9,
+      "observed": 9
+    },
+    {
+      "id": "c2",
+      "inventory": 9,
+      "header": 10,
+      "observed": 9
+    },
+    {
+      "id": "c3",
+      "inventory": 9,
+      "header": 10,
+      "observed": 10
+    },
+    {
+      "id": "c4",
+      "inventory": 10,
+      "header": 10,
+      "observed": 9
+    },
+    {
+      "id": "c5",
+      "inventory": 9,
+      "header": null,
+      "observed": 9
+    },
+    {
+      "id": "c6",
+      "inventory": 0,
+      "header": 0,
+      "observed": 0
+    }
+  ]
+}

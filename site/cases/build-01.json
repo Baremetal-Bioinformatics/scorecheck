@@ -1,0 +1,51 @@
+{
+  "id": "build-01",
+  "task": "position",
+  "title": "Assembly contrasts",
+  "kind": "synthetic",
+  "prompt": "Classify the reported one-based position against two mappings. A missing reported position, missing mapping or identical mappings are uninformative. Otherwise use the matching assembly or neither.",
+  "labels": [
+    "37",
+    "38",
+    "neither",
+    "uninformative"
+  ],
+  "rows": [
+    {
+      "id": "p1",
+      "reported": 101,
+      "grch37": 101,
+      "grch38": 151
+    },
+    {
+      "id": "p2",
+      "reported": 201,
+      "grch37": 202,
+      "grch38": 201
+    },
+    {
+      "id": "p3",
+      "reported": 301,
+      "grch37": 300,
+      "grch38": 302
+    },
+    {
+      "id": "p4",
+      "reported": 401,
+      "grch37": 401,
+      "grch38": 401
+    },
+    {
+      "id": "p5",
+      "reported": 501,
+      "grch37": null,
+      "grch38": 501
+    },
+    {
+      "id": "p6",
+      "reported": null,
+      "grch37": 601,
+      "grch38": 602
+    }
+  ]
+}

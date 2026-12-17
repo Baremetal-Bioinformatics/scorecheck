@@ -1,0 +1,34 @@
+{
+  "id": "terms-01",
+  "task": "multiplicity",
+  "title": "Repeated score terms",
+  "kind": "synthetic",
+  "prompt": "Compare the file term count with the source specification for each synthetic marker. Equal counts do not imply biological correctness.",
+  "labels": [
+    "same",
+    "extra",
+    "absent"
+  ],
+  "rows": [
+    {
+      "id": "m1",
+      "source": 1,
+      "file": 2
+    },
+    {
+      "id": "m2",
+      "source": 2,
+      "file": 2
+    },
+    {
+      "id": "m3",
+      "source": 1,
+      "file": 0
+    },
+    {
+      "id": "m4",
+      "source": 1,
+      "file": 1
+    }
+  ]
+}

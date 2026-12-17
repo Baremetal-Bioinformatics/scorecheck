@@ -1,0 +1,16 @@
+seed,challenge,changed,matched,inverse,status,count_mismatch
+20261214,flip,0,100,0,below,False
+20261214,flip,1,100,1,below,False
+20261214,flip,5,100,5,below,False
+20261214,flip,10,100,10,below,False
+20261214,flip,25,100,25,below,False
+20261214,flip,50,100,50,below,False
+20261214,flip,89,100,89,below,False
+20261214,flip,90,100,90,review,False
+20261214,flip,100,100,100,review,False
+20261214,swap,100,100,100,review,False
+20261214,recode,100,100,0,below,False
+20261214,scale,100,100,0,below,False
+20261214,drop,90,10,0,below,True
+20261214,drop,91,9,0,sparse,True
+20261214,position,100,0,0,sparse,False

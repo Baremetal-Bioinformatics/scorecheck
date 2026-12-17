@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Scorecheck · Checks for polygenic score files</title>
+<meta name="description" content="Open-source checks for polygenic score files: weight direction, genome build and file structure. In beta and open for validation.">
+<link rel="canonical" href="https://scorecheck.baremetalbio.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scorecheck.baremetalbio.dev/">
+<meta property="og:title" content="Scorecheck · Checks for polygenic score files">
+<meta property="og:description" content="Open-source checks for weight direction, genome build and file structure. In beta and open for validation.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f1;color:#102e32;font:16px/1.6 system-ui,sans-serif}
+header,main,footer{width:min(1152px,92vw);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;padding:23px 0}
+header{border-bottom:1px solid #cdd7d0}
+footer{border-top:1px solid #cdd7d0;font-size:14px}
+a{color:#006a62;text-underline-offset:4px}a:hover{color:#8f3c1f}
+*:focus-visible{outline:3px solid #e58b50;outline-offset:4px}
+.brand{font-weight:bold;font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+nav{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px;font-weight:600}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.05;letter-spacing:-.045em;max-width:13ch}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.2;letter-spacing:-.025em}
+h3{font-size:17px}
+p{max-width:66ch;color:#3c5556}
+code{font:.9em/1.5 ui-monospace,monospace}
+.hero{padding:64px 0 52px}
+.hero p{font-size:19px;margin:24px 0 28px;max-width:58ch}
+.beta{font:600 12px/1 system-ui,sans-serif;letter-spacing:0;background:#fbe3c0;color:#5c3a0a;padding:5px 8px;border-radius:5px}
+.actions{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.button{background:#115d55;color:#fff;text-decoration:none;font-weight:600;padding:13px 18px;border-radius:7px}
+.button:hover{background:#093f39;color:#fff}
+.status{border-left:3px solid #fbc278;padding:2px 0 2px 16px;font-size:15px}
+section{padding:52px 0;border-top:1px solid #cdd7d0}
+section>h2+p{margin-top:14px}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+.checks dt{font-weight:650;font-size:17px;margin-bottom:6px}.checks dd{color:#3c5556}
+pre{background:#102e32;color:#d1f6d8;padding:22px;overflow-x:auto;border-radius:10px;margin:20px 0;font:14px/1.6 ui-monospace,monospace}
+pre code{font:inherit}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.split p{margin:10px 0 14px}
+.ways{padding-left:1.2em;margin:18px 0 22px;max-width:66ch;color:#3c5556}.ways li{margin:10px 0}.ways b{color:#102e32}
+@media(max-width:800px){.hero{padding:40px 0 36px}.hero p{font-size:17px}section{padding:38px 0}.checks,.split{grid-template-columns:minmax(0,1fr)}.checks{gap:20px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" fill="#115d55" rx="10"/><path d="M9 11H24M9 19H18M9 27H14" stroke="#cff4df" stroke-width="3"/><path d="M18 24L23 29L33 16" stroke="#fbc278" stroke-width="3.5" fill="none"/></svg>Scorecheck <span class="beta">Beta</span></a>
+<nav><a href="#try">Try it</a><a href="#tested">Tests so far</a><a href="#validate">Help validate</a><a href="review/index.html">Practice cases</a><a href="https://github.com/Baremetal-Bioinformatics/scorecheck">GitHub</a></nav>
+</header>
+<main>
+<div class="hero">
+<h1>Check the file behind the score.</h1>
+<p>A polygenic score file lists genetic variants, an allele to count at each one, and a weight. Scorecheck compares those details with the file's own labels and with a reference you choose, then shows you anything that doesn't line up.</p>
+<div class="actions"><a class="button" href="#try">Check a score file</a><a href="review/index.html">Try the practice cases</a></div>
+</div>
+<p class="status">Scorecheck is in beta and open for validation. The checks and results have not been peer reviewed or independently confirmed. Not for clinical use.</p>
+
+<section id="checks" style="border:0">
+<h2>What it checks</h2>
+<dl class="checks">
+<div><dt>Direction</dt><dd>Do the weights point the same way as a reference study you supply?</dd></div>
+<div><dt>Genome build</dt><dd>Do the positions match the genome build the file says it uses?</dd></div>
+<div><dt>File structure</dt><dd>Are rows missing or repeated, or were values changed, between the original and harmonized files?</dd></div>
+</dl>
+</section>
+
+<section id="try">
+<h2>Check a score file</h2>
+<p>You need Python 3.11 or newer. There is nothing to install. This example downloads a small public score and checks which genome build its positions match.</p>
+<pre tabindex="0" aria-label="Commands"><code>git clone https://github.com/Baremetal-Bioinformatics/scorecheck.git
+cd scorecheck
+mkdir -p cache
+for build in 37 38; do
+  curl -f -o cache/PGS000718.$build.gz \
+    https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000718/ScoringFiles/Harmonized/PGS000718_hmPOS_GRCh$build.txt.gz
+done
+python3 buildcheck.py cache/PGS000718.37.gz cache/PGS000718.38.gz</code></pre>
+<p>Here the file says GRCh37, and all 43 positions the check could use match GRCh37. To check direction or use your own files, see the <a href="https://github.com/Baremetal-Bioinformatics/scorecheck/blob/main/USAGE.md">usage guide</a>.</p>
+<p style="margin-top:12px">A flag is a prompt to look closer, not a verdict on the score or the people who made it. A file with no flags can still have problems the checks don't cover.</p>
+</section>
+
+<section id="tested">
+<h2>What we've tested so far</h2>
+<dl class="checks">
+<div><dt>Public score files</dt><dd>We compared the original and harmonized files for 2,118 scores in the <a href="https://www.pgscatalog.org/">PGS Catalog</a>, about 252 million rows in each version. Most passed, and 33 needed review. We chose the scores deliberately, so this is not an error rate.</dd></div>
+<div><dt>Known genome builds</dt><dd>We set the positions in 20 scores to a known build. The check gave the expected answer for 8. It gave no answer for the other 12, which have no variant IDs to look up.</dd></div>
+<div><dt>Scoring tools</dt><dd>In tests with made-up data, PLINK, PRSice and pgsc_calc ran reversed weights without an error. They calculate the score they are given, so direction needs a separate check.</dd></div>
+</dl>
+<p style="margin-top:28px">Some checks raised questions about individual scores. The <a href="https://github.com/Baremetal-Bioinformatics/scorecheck/blob/main/WHITEPAPER.md">white paper</a> sets out the evidence, other possible explanations and the limits of each check.</p>
+</section>
+
+<section id="validate">
+<h2>Help validate it</h2>
+<p>AI agents did much of the analysis, coding and review so far. We need people to test the checks independently. A result that shows a check doesn't work is as useful as one that shows it does.</p>
+<ul class="ways">
+<li><b>Try a score you know well.</b> Tell us whether the result makes sense, including when the check gives no answer.</li>
+<li><b>Look at our evidence.</b> If you know a score or study we discuss, tell us what we missed.</li>
+<li><b>Work through the practice cases.</b> Label seven small cases, then compare your answers with the reference rules. They work in the browser or offline, for people and AI agents.</li>
+</ul>
+<div class="actions"><a class="button" href="https://github.com/Baremetal-Bioinformatics/scorecheck/blob/main/CONTRIBUTING.md">How to take part</a><a href="review/index.html">Open the practice cases</a><a href="scorecheck-kit-1.0.1.zip" download>Download the kit</a><a href="llms.txt">Agent guide</a></div>
+</section>
+</main>
+<footer><span>Beta research software. Not for clinical use. Not affiliated with the PGS Catalog.</span><span>MIT license · <a href="https://github.com/Baremetal-Bioinformatics/scorecheck/blob/main/NOTICE.md">Third-party data</a> · <a href="https://baremetalbio.dev/">Baremetal Bioinformatics</a></span></footer>
+</body>
+</html>

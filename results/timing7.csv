@@ -1,0 +1,8 @@
+panel,pass,method,workers,score_pairs,rows_per_side,seconds
+wave6,1,reference,4,24,9857007,31.02
+wave6,1,accelerated,4,24,9857007,18.24
+wave6,2,accelerated,4,24,9857007,18.54
+wave6,2,reference,4,24,9857007,31.10
+wave6,3,reference,4,24,9857007,31.34
+wave6,3,accelerated,4,24,9857007,19.40
+wave6_replayed_11_times,1,accelerated,4,264,108427077,182.38

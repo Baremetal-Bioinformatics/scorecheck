@@ -1,0 +1,9 @@
+trait,scope,usable,unique_match,informative,closer_printed,closer_opposite,ties,median_printed,median_opposite,exact_same,exact_inverse
+HDL,all,832,823,667,667,0,0,0.0234,0.5990,,
+HDL,strong,282,279,232,232,0,0,0.0230,0.6142,0,282
+LDL,all,755,744,635,634,0,1,0.0213,0.6325,,
+LDL,strong,272,265,222,221,0,1,0.0204,0.6739,272,0
+TG,all,731,711,574,573,1,0,0.0223,0.6348,,
+TG,strong,221,206,173,172,1,0,0.0281,0.5912,221,0
+TC,all,974,959,804,803,0,1,0.0227,0.6267,,
+TC,strong,322,315,268,267,0,1,0.0232,0.6228,322,0

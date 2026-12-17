@@ -1,0 +1,7 @@
+id,status,detail
+PGS000862,reparsed,"n=30, repeats=1, blank_allele=0, separator=0, agree"
+PGS019768,reparsed,"n=40, repeats=0, blank_allele=0, separator=0, agree observed, missing weights=1"
+PGS000178,reparsed,"n=549, repeats=1, blank_allele=0, separator=0, agree"
+PGS000177,reparsed,"n=638, repeats=1, blank_allele=0, separator=0, agree"
+PGS000181,reparsed,"n=761, repeats=1, blank_allele=0, separator=0, agree"
+PGS004622,reparsed,"n=15978, repeats=0, blank_allele=0, separator=0, agree"

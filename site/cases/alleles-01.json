@@ -1,0 +1,70 @@
+{
+  "id": "alleles-01",
+  "task": "alleles",
+  "title": "Position and allele agreement",
+  "kind": "public extract",
+  "prompt": "Review four selected PGS004912 rows. For single-base references, prioritize missing pairs, then a non-single-base reported allele, direct subset, complement subset, or incompatibility. The reference field is an unordered allele set. This is a selected reconstruction, not a blind test.",
+  "labels": [
+    "unassessed",
+    "different_class",
+    "compatible",
+    "complement_only",
+    "incompatible"
+  ],
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11170922/",
+  "table": "S10",
+  "rows": [
+    {
+      "id": "rs1736339795",
+      "reported": [
+        "G",
+        "GT"
+      ],
+      "reference": [
+        "A",
+        "C"
+      ],
+      "record_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/1736339795",
+      "record_sha256": "857810ed165a2672d9c8f491c25490cbc641a27248fca1a598c43d20a843b895"
+    },
+    {
+      "id": "rs4493936",
+      "reported": [
+        "T",
+        "C"
+      ],
+      "reference": [
+        "C",
+        "T"
+      ],
+      "record_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/4493936",
+      "record_sha256": "bb176fe7c4e9d7def2f43bb37d29fb3e8d96b2c58a943927c1c5b387eb95049f"
+    },
+    {
+      "id": "rs944796",
+      "reported": [
+        "T",
+        "C"
+      ],
+      "reference": [
+        "C",
+        "G"
+      ],
+      "record_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/944796",
+      "record_sha256": "c8c2b73dd0cfe58e0a91ef715d959999c341929972a8df1d438f45f9de6a6711"
+    },
+    {
+      "id": "rs1949941870",
+      "reported": [
+        "T",
+        "TA"
+      ],
+      "reference": [
+        "A",
+        "C"
+      ],
+      "record_url": "https://api.ncbi.nlm.nih.gov/variation/v0/refsnp/1949941870",
+      "record_sha256": "88acebbd8ded019b5b317900d2bab38e4f3000dfc59542c9a1dd5bb50edf39b4"
+    }
+  ]
+}

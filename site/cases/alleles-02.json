@@ -1,0 +1,80 @@
+{
+  "id": "alleles-02",
+  "task": "alleles",
+  "title": "Strand and missing alleles",
+  "kind": "synthetic",
+  "prompt": "For a missing pair or reference choose unassessed. Then check for longer reported alleles, direct subset, complement subset or incompatibility, in that order. A match cannot establish dosage direction.",
+  "labels": [
+    "unassessed",
+    "different_class",
+    "compatible",
+    "complement_only",
+    "incompatible"
+  ],
+  "rows": [
+    {
+      "id": "a1",
+      "reported": [],
+      "reference": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "a2",
+      "reported": [
+        "T",
+        "G"
+      ],
+      "reference": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "a3",
+      "reported": [
+        "A",
+        "T"
+      ],
+      "reference": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "a4",
+      "reported": [
+        "T",
+        "C"
+      ],
+      "reference": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "a5",
+      "reported": [
+        "A",
+        "AG"
+      ],
+      "reference": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "a6",
+      "reported": [
+        "G",
+        "A"
+      ],
+      "reference": [
+        "C",
+        "G",
+        "A"
+      ]
+    }
+  ]
+}

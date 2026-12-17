@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Seven small practice cases for reviewing polygenic score files, for people and AI agents.">
+<title>Practice cases · Scorecheck</title>
+<link rel="canonical" href="https://scorecheck.baremetalbio.dev/review/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#102e32;font:16px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1152px,92vw);margin:auto}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:23px 0;border-bottom:1px solid #cdd7d0}footer{margin-top:40px;border-top:1px solid #cdd7d0;font-size:14px;border-bottom:none}
+.brand{font-weight:bold;color:inherit;text-decoration:none;font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+a{color:#006a62;text-underline-offset:4px}a:hover{color:#8f3c1f}nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+small,.eyebrow,code,.id{font:13px/1.5 ui-monospace,monospace;letter-spacing:.03em}
+.eyebrow{font-weight:bold;color:#086f63;text-transform:uppercase;letter-spacing:.12em}
+.hero{padding:48px 0 40px;display:grid;grid-template-columns:1fr 330px;gap:55px;align-items:center}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(44px,6vw,78px)/1.05 Georgia,serif;letter-spacing:-.055em;margin:12px 0 18px;text-wrap:balance}h2{font:normal 32px/1.2 Georgia,serif;letter-spacing:-.025em}h3{font-size:17px}
+p{max-width:67ch;color:#3c5556}button,.download{cursor:pointer;border:none;border-radius:7px;font:600 15px/1.4 system-ui;padding:13px 18px;background:#115d55;color:white;text-decoration:none;display:inline-block}
+button:hover,.download:hover{background:#093f39;color:white}*:focus-visible{outline:3px solid #e58b50;outline-offset:4px}
+.kit{background:#e5ede5;padding:24px;border-radius:14px}.kit p{font-size:14px;margin:10px 0 16px}
+.layout{display:grid;grid-template-columns:280px 1fr;border:1px solid #cad7ce;background:white;border-radius:14px}
+aside{border-radius:14px 0 0 14px;background:#eef1ea;padding:24px 14px}aside h3{margin:0 10px 17px}
+aside button{display:block;width:100%;text-align:left;background:transparent;color:#123635;padding:16px 12px;margin-top:6px}
+aside button:hover{background:#dce6de;color:#123635}aside button[aria-pressed=true]{background:#123b3d;color:white}
+aside small{display:block;font-size:12px;opacity:.85;margin-bottom:6px}article{padding:28px 32px;min-width:0}
+#prompt{margin:12px 0 20px;font-size:15px}#rows{display:grid;gap:6px}.item{display:grid;grid-template-columns:1fr minmax(145px,auto);padding:10px 0;align-items:center;gap:14px;border-top:1px solid #e2e7e2}
+.item strong{display:inline-block;min-width:116px;font:600 14px ui-monospace,monospace}
+select,input,textarea{color:inherit;font:inherit;background:#fff;border:1px solid #b6c9c2;padding:10px;border-radius:6px;width:100%}
+select{font-size:14px}label{font-size:14px;font-weight:600}label input,label textarea{font-weight:400;margin-top:6px}
+#actions{margin-top:18px}.secondary{color:#0b5c53;background:#e7f1ec}
+#feedback{font-weight:600;margin-top:12px;color:#924225}
+details{padding:19px 0 4px;margin-top:16px;border-top:1px solid #d1dfd7}summary{cursor:pointer;font-weight:650}
+details p{font-size:14px;margin:12px 0}form{display:grid;gap:14px}
+#agents{margin:44px 0 28px}#agents p{margin:10px 0 18px}
+pre{background:#102e32;color:#d1f6d8;padding:23px;overflow-x:auto;border-radius:10px}
+#source{display:block;margin-top:15px;font-size:14px}
+#feedback:empty{display:none}.note{font-size:13px;color:#526566;margin-top:14px}
+@media(max-width:800px){.layout,.hero{grid-template-columns:1fr}.hero{gap:20px;padding:28px 0}aside{border-radius:14px 14px 0 0;padding:16px}aside button{padding:9px 11px}aside h3{margin-bottom:6px}article{padding:22px 16px}.item{grid-template-columns:1fr;gap:8px}.item strong{min-width:80px}nav{gap:16px}.line{gap:9px}h2{font-size:28px}}
+#citations{border:1px solid #cdd7d0;border-radius:8px;display:flex;gap:12px;flex-wrap:wrap;min-width:0}
+#citations input{width:auto;margin-right:6px}
+#first[hidden]{display:none}
+.beta{font:600 12px/1 system-ui;letter-spacing:0;background:#fbe3c0;color:#5c3a0a;padding:5px 8px;border-radius:5px}
+</style></head>
+<body>
+<header><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" fill="#115d55" rx="10"/><path d="M9 11H24M9 19H18M9 27H14" stroke="#cff4df" stroke-width="3"/><path d="M18 24L23 29L33 16" stroke="#fbc278" stroke-width="3.5" fill="none"/></svg>Scorecheck <span class="beta">Beta</span></a><nav><a href="#review">Cases</a><a href="#agents">For agents</a><a href="../manifest.json">Manifest</a></nav></header>
+<main>
+<section class="hero"><div><span class="eyebrow">Practice cases</span><h1>Practice reviewing a score file.</h1><p>Label repeated terms, genome positions and allele pairs, then compare your answers with the reference rules. Six cases are made up and one uses rows from a published score.</p></div>
+<div class="kit"><h3>Work offline</h3><p>@@COUNT@@ cases · @@ROWS@@ observations · Python 3.11+<br>No installation or account required.</p><a class="download" href="../@@ARCHIVE@@" download>Download review kit ↓</a></div></section>
+<div id="review" class="layout"><aside><h3>Choose a case</h3><div id="cases"></div></aside>
+<article><div class="line"><span id="tag" class="eyebrow"></span><a href="../kit/benchmark.json">All cases (JSON)</a></div>
+<div class="line"><h2 id="title"></h2><a id="input" download>This case (JSON) ↓</a></div><p id="prompt"></p><div id="rows"></div><a id="source" rel="noreferrer" target="_blank"></a>
+<div class="line" id="actions"><button id="save">Save predictions ↓</button><button id="compare" class="secondary">Compare labels</button><button class="secondary" id="first" hidden>Save first pass ↓</button></div><p role="status" id="feedback"></p>
+<details id="contribute"><summary>Prepare a finding for review</summary>
+<p>Only cite public evidence. Leave out personal data and private decisions. Your draft stays in this tab until you download it. Switching cases keeps your work in memory.</p>
+<form id="form">
+<label>How did you evaluate the case?<select id="method" required><option value="">Choose method</option><option value="manual">Manual review</option><option value="independent-code">Independent code</option><option value="agent-assisted">Agent-assisted</option><option value="kit-replay">Kit replay</option></select></label>
+<label>Conclusion<select id="verdict" required><option value="">Choose verdict</option><option value="reproduced">Reproduced</option><option value="disputed">Disputed</option><option value="unresolved">Unresolved</option></select></label>
+<fieldset id="citations"><legend>Which rows support your finding?</legend></fieldset>
+<label>Public evidence and row IDs<input id="evidence_summary" required minlength="20" maxlength="800"></label>
+<label>What remains uncertain?<input id="limitations" required minlength="10" maxlength="500"></label>
+<button>Download draft finding ↓</button><p id="notice" role="status"></p></form>
+<p>Check your file with the kit, then open a draft pull request that adds only that JSON file under <code>findings/</code>. See <a href="../kit/README.md">the kit guide</a>.</p>
+</details>
+</article></div>
+<section id="agents"><span class="eyebrow">Machine-readable access</span><h2>Run the same cases from an agent.</h2>
+<p>Start with the <a href="../llms.txt">agent guide</a> or <a href="../manifest.json">version manifest</a>. Verify the archive digest, extract the kit and enter <code>scorecheck-kit/</code>. Use a new filename for each finding to avoid overwriting earlier work. Submit only after human review.</p>
+<pre><code id="commands"></code></pre>
+<div class="line"><a href="../kit/finding.schema.json">Finding schema</a><a href="../kit/README.md">Kit guide</a></div>
+<p class="note">Agreement measures how closely a response follows these rules. The examples are open book and cannot establish independent scientific validity.</p>
+</section></main>
+<footer><span>Beta research software. Not for clinical use.</span><a href="https://github.com/Baremetal-Bioinformatics/scorecheck">GitHub</a></footer>
+<script>
+const cases=@@DATA@@,sha='@@SHA@@',el=id=>document.getElementById(id);
+const answers={},notes={},cited={},first={},fields=['method','verdict','evidence_summary','limitations'];
+let current;
+function render(c){
+ if(current)notes[current.id]=Object.fromEntries(fields.map(k=>[k,el(k).value]));
+ current=c;
+ for(const k of fields)el(k).value=notes[c.id]?.[k]||'';
+ const a=answers[c.id]??={};
+ el('first').hidden=!first[c.id];
+ const ids=cited[c.id]??=new Set();
+ const field=el('citations');
+ field.querySelectorAll('label').forEach(x=>x.remove());
+ for(const r of c.rows){
+   const label=document.createElement('label'),box=document.createElement('input');
+   box.type='checkbox';box.checked=ids.has(r.id);box.value=r.id;
+   box.onchange=()=>box.checked?ids.add(r.id):ids.delete(r.id);
+   label.append(box,r.id);field.append(label)
+ }
+ for(const b of el('cases').children)b.setAttribute('aria-pressed',String(b.dataset.id===c.id));
+ el('title').textContent=c.title;el('tag').textContent=c.kind+' / '+c.id;el('prompt').textContent=c.prompt;
+ el('feedback').textContent=el('notice').textContent='';el('contribute').open=false;
+ el('rows').replaceChildren();
+ for(const r of c.rows){
+  const row=document.createElement('div'),spec=document.createElement('div'),id=document.createElement('strong'),select=document.createElement('select');
+  row.className='item';id.textContent=r.id;spec.append(id);
+  let description=c.task==='position-text'?'Original '+r.original+' · Mapped '+(r.mapped??'—'):c.task==='counts'?'Inventory '+(r.inventory??'—')+' · Header '+(r.header??'—')+' · Rows '+(r.observed??'—'):c.task==='edits'?r.dna+' · '+[r.left,r.right].map(([i,x,y])=>i+' '+(x||'∅')+'→'+(y||'∅')).join(' / '):c.task==='multiplicity'?'Source '+r.source+' · File '+r.file:c.task==='position'?'Reported '+(r.reported??'—')+' · 37 / '+(r.grch37??'—')+' · 38 / '+(r.grch38??'—'):'Reported '+(r.reported.join('/')||'—')+' · RefSNP '+r.reference.join('/');
+  spec.append(document.createTextNode(description));select.setAttribute('aria-label',r.id+' label');
+  select.add(new Option('Choose label',''));for(const v of c.labels)select.add(new Option(v.replaceAll('_',' '),v));
+  select.value=a[r.id]||'';select.onchange=()=>{a[r.id]=select.value;el('feedback').textContent=el('notice').textContent=''};
+  row.append(spec,select);el('rows').append(row)
+ }
+ el('input').onclick=e=>{e.preventDefault();download(c,c.id+'.json')};
+ el('input').href='../cases/'+c.id+'.json';
+ el('source').textContent=c.source?'Tian et al. 2024, Table S10 (CC BY 4.0) ↗':'';
+ if(c.source)el('source').href=c.source;else el('source').removeAttribute('href');
+ el('commands').textContent=['show '+c.id,'grade '+c.id+' predictions.json','init '+c.id+' > finding.json','check '+c.id+' finding.json'].map(s=>'python3 scorecheck.py '+s).join('\n');
+}
+for(const c of cases){const b=document.createElement('button'),s=document.createElement('small');b.dataset.id=c.id;s.textContent=c.id+' / '+c.rows.length+' rows';b.append(s,c.title);b.onclick=()=>{if(location.hash==="#"+c.id)render(c);else location.hash=c.id};el('cases').append(b)}
+function navigate(){const chosen=cases.find(c=>c.id===location.hash.slice(1));if(chosen||!current)render(chosen||cases[0])}
+window.addEventListener('hashchange',navigate);
+navigate();
+function positiveInteger(text){
+ const m=/^\+?(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(text);
+ if(!m)return null;
+ const digits=(m[1]+(m[2]||'')).replace(/^0+/,'');
+ if(!digits)return null;
+ const base=digits.replace(/0+$/,'');
+ const power=BigInt(m[3]||0)+BigInt(digits.length-base.length-(m[2]||'').length);
+ return power<0n?null:base+'e'+power
+}
+function expected(r){
+ if(current.task==='position-text'){
+  const a=positiveInteger(r.original),b=positiveInteger(r.mapped);
+  if(!a||!b)return 'invalid';
+  return a!==b?'changed':r.original===r.mapped?'identical':'spelling'
+ }
+ if(current.task==='counts'){
+  if([r.inventory,r.header,r.observed].includes(null))return 'unassessed';
+  if(r.inventory!==r.observed)return r.header!==r.observed?'both':'inventory';
+  return r.header===r.observed?'agree':'header'
+ }
+ if(current.task==='edits'){
+  const apply=([i,x,y])=>i>=0&&i<=r.dna.length&&r.dna.slice(i,i+x.length)===x?r.dna.slice(0,i)+y+r.dna.slice(i+x.length):null;
+  const a=apply(r.left),b=apply(r.right);
+  return a===null||b===null?'invalid':a===b?'equivalent':'different'
+ }
+ if(current.task==='multiplicity')return r.file===r.source?'same':r.file>r.source?'extra':'absent';
+ if(current.task==='position')return !r.reported||!r.grch37||!r.grch38||r.grch37===r.grch38?'uninformative':r.reported===r.grch37?'37':r.reported===r.grch38?'38':'neither';
+ if(!r.reported.length||!r.reference.length)return 'unassessed';
+ if(r.reported.some(x=>x.length!==1))return 'different_class';
+ if(r.reported.every(x=>r.reference.includes(x)))return 'compatible';
+ return r.reported.every(x=>r.reference.includes(({A:'T',T:'A',G:'C',C:'G'})[x]))?'complement_only':'incompatible'
+}
+function download(obj,name){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)+'\n'],{type:'application/json'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+function ready(){if(current.rows.every(r=>answers[current.id][r.id]))return true;el('feedback').textContent='Choose a label for every row first.';return false}
+function disagreements(){return current.rows.filter(r=>expected(r)!==answers[current.id][r.id]).map(r=>r.id)}
+el('save').onclick=()=>{if(ready())download(answers[current.id],'predictions.json')};
+el('first').onclick=()=>download(first[current.id],current.id+'-first.json');
+el('compare').onclick=()=>{if(ready()){
+ first[current.id]??=Object.freeze({...answers[current.id]});
+ el('first').hidden=false;
+ let d=disagreements();el('feedback').textContent=d.length?'Review these differences · '+d.join(', '):'All labels agree with the reference rules.'}};
+el('form').onsubmit=e=>{
+ e.preventDefault();if(!ready())return;
+ let info=Object.fromEntries(fields.map(k=>[k,el(k).value.trim()]));
+ const evidence_ids=[...cited[current.id]];
+ if(!evidence_ids.length){el('notice').textContent='Select at least one supporting row.';return}
+ if(info.verdict==='disputed'&&disagreements().length&&!disagreements().some(id=>evidence_ids.includes(id))){el('notice').textContent='Select a disputed row.';return}
+ if(info.verdict==='reproduced'&&disagreements().length){el('notice').textContent='Use disputed or unresolved for differing labels.';return}
+ if(info.evidence_summary.length<20||info.limitations.length<10){el('notice').textContent='Add more evidence and limitations.';return}
+ download({schema:'scorecheck.finding.v1',benchmark_sha256:sha,case:current.id,...info,observed:answers[current.id],evidence_ids},'finding.json');
+ el('notice').textContent='Draft prepared. Check this file with the offline validator before sharing.'
+}
+</script></body></html>

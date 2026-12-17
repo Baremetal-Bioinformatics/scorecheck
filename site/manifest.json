@@ -1,0 +1,108 @@
+{
+  "version": "1.0.1",
+  "benchmark_version": "0.9.0",
+  "status": "beta",
+  "license": "MIT",
+  "evaluator_version": "0.9.0",
+  "benchmark_sha256": "de6d4ad43838e4cb85679805454cc06751fd63d075654b5608144e5dddbe79d0",
+  "finding_format": "scorecheck.finding.v1",
+  "network_required": false,
+  "runtime": "Python 3.11+",
+  "benchmark": "kit/benchmark.json",
+  "schema": "kit/finding.schema.json",
+  "instructions": "kit/README.md",
+  "download": "scorecheck-kit-1.0.1.zip",
+  "files": {
+    "kit/benchmark.json": "de6d4ad43838e4cb85679805454cc06751fd63d075654b5608144e5dddbe79d0",
+    "kit/scorecheck.py": "eee5d4be228f23d8c3f177551be754b1ba14c9a79ce7670385e59c3c3290a7e1",
+    "kit/finding.schema.json": "32747b9e00534240a2ac2c7087aead5371d4801732244db828ba10532a58d86d",
+    "kit/README.md": "8cdfcdc80116fdd1447eaa7db2244e83aedce91c6a695a27d0be5ad15a958a8e",
+    "kit/LICENSE": "64ebbc74e904d2d437ec7e383cdd9bb907efe94dae942bfbaa1c83e5fbada665",
+    "scorecheck-kit-1.0.1.zip": "727f4e81a2df4cce6aac5bf6da197d27235176c6ce1b553b3949beead601a568",
+    "llms.txt": "56d531066905be65967b9eca97426524196217dd4e33907d4971b2c9da2c3438",
+    "cases/terms-01.json": "d2d2883d87004d46ff22260b6cb1d917412bcde5d31f35824ffe35a73cda9e12",
+    "cases/build-01.json": "460a85f788481d34d48963bf1769ecb80264ccef671dfa42ebb596668db4ccef",
+    "cases/alleles-01.json": "052ffd98fdeea864916d2127138e17acc079e995638f3ca52272e49e98afe01c",
+    "cases/counts-01.json": "9ae66eec3fb51c5da09cf3b98441d4c836558d264d191df4144753879c263955",
+    "cases/edits-01.json": "8b77fa880c175da798346041acfffd4830db9f3f67c57387dd840e9b36de2e11",
+    "cases/alleles-02.json": "c7e063e8eb4ef6f121e7b38d8070581851c52396a423a92eadb14fc7037b949c",
+    "cases/position-text-01.json": "f6a507f5054df5d5a68fd99e8fb7f216d207dd7bb8fa9e8b3893ed7123c27203"
+  },
+  "cases": [
+    {
+      "id": "terms-01",
+      "kind": "synthetic",
+      "url": "review/index.html#terms-01",
+      "input": "cases/terms-01.json",
+      "task": "multiplicity",
+      "rows": 4
+    },
+    {
+      "id": "build-01",
+      "kind": "synthetic",
+      "url": "review/index.html#build-01",
+      "input": "cases/build-01.json",
+      "task": "position",
+      "rows": 6
+    },
+    {
+      "id": "alleles-01",
+      "kind": "public extract",
+      "url": "review/index.html#alleles-01",
+      "input": "cases/alleles-01.json",
+      "task": "alleles",
+      "rows": 4
+    },
+    {
+      "id": "counts-01",
+      "kind": "synthetic",
+      "url": "review/index.html#counts-01",
+      "input": "cases/counts-01.json",
+      "task": "counts",
+      "rows": 6
+    },
+    {
+      "id": "edits-01",
+      "kind": "synthetic",
+      "url": "review/index.html#edits-01",
+      "input": "cases/edits-01.json",
+      "task": "edits",
+      "rows": 7
+    },
+    {
+      "id": "alleles-02",
+      "kind": "synthetic",
+      "url": "review/index.html#alleles-02",
+      "input": "cases/alleles-02.json",
+      "task": "alleles",
+      "rows": 6
+    },
+    {
+      "id": "position-text-01",
+      "kind": "synthetic",
+      "url": "review/index.html#position-text-01",
+      "input": "cases/position-text-01.json",
+      "task": "position-text",
+      "rows": 9
+    }
+  ],
+  "contribution": {
+    "repository": "https://github.com/Baremetal-Bioinformatics/scorecheck",
+    "base": "main",
+    "draft": true,
+    "files_added": 1,
+    "path": "findings/CASE-short-description.json",
+    "template": ".github/PULL_REQUEST_TEMPLATE/finding.md",
+    "requires_human_approval": true,
+    "automatic_submission": false
+  },
+  "working_directory": "scorecheck-kit/",
+  "commands": {
+    "list": "python3 scorecheck.py list",
+    "show": "python3 scorecheck.py show CASE",
+    "run": "python3 scorecheck.py run CASE",
+    "grade": "python3 scorecheck.py grade CASE predictions.json",
+    "init": "python3 scorecheck.py init CASE > finding.json",
+    "check": "python3 scorecheck.py check CASE finding.json"
+  }
+}

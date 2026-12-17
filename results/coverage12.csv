@@ -1,0 +1,23 @@
+stratum,group,scores,publications,no_id,below20,terms
+size,1-19,324,129,137,324,3631
+size,1001-20000,624,57,460,460,4927981
+size,101-1000,541,152,227,227,185954
+size,20-100,504,221,182,183,24819
+size,20001-150000,24,19,10,10,1441743
+size,>150000,101,45,55,55,245534250
+weight,Beta (corrected for sample overlap),12,1,0,3,7072
+weight,Dosage,1,1,0,0,80
+weight,Inverse-variance weighting,16,1,0,7,842
+weight,Log2(OR),1,1,0,1,16
+weight,MetaPRS Weight,1,1,0,0,534
+weight,NR,384,83,229,256,40488519
+weight,Odds Ratio over expected risk,11,1,0,8,262
+weight,PHS log(HR),1,1,0,0,46
+weight,Unweighted,8,7,0,5,153
+weight,beta,1467,254,834,914,211046495
+weight,ln(OR),10,10,0,3,732
+weight,log(HR),4,4,0,2,145
+weight,log(OR),197,123,7,59,572754
+weight,"log(OR) for the effect allele *NOTE* a EAF-normalised weight was used for the PRS (see ""variant_description"" and dosage_#_weight columns)",3,1,0,0,163
+weight,metaPRS,1,1,0,0,540
+weight,weighted by functional implication,1,1,1,1,25

@@ -1,0 +1,5 @@
+id,rsID,terms,source_build,source_position,harmonized_GRCh37,ensembl_GRCh38,alleles,coordinate_check,source,sha256
+PGS000028,rs204247,1,hg38,6:13722291,6:13722523,6:13722291,G/A,agree,https://rest.ensembl.org/variation/human/rs204247?content-type=application/json,95108cc027ac46d9aa894f5ea1195817fc95a1d37165a4a74d5e3b46315a8245
+PGS000028,rs2046210,1,hg38,6:13722291,6:151948366,6:151627231,G/A,conflict,https://rest.ensembl.org/variation/human/rs2046210?content-type=application/json,967afd1ba051f6fc1fdb3f0260422254612cca6299d67a666d185c24631081cd
+PGS000148,rs7229639,1,NR,18:,18:46450976,18:48924606,A/C/G,not_comparable,https://rest.ensembl.org/variation/human/rs7229639?content-type=application/json,dc587cd05d79e757810c3c67d60f19d83ae7d25a4f9ced84d7ce339e5cdd74b2
+PGS005322,rs3918226,2,NR,7:150993088,7:150690176,7:150993088,C/T,not_comparable,https://rest.ensembl.org/variation/human/rs3918226?content-type=application/json,440e907ac67d43d0d1bf167a0331e7cb5d14288a72248d9cb437c470629898c4

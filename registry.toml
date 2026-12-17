@@ -1,0 +1,16 @@
+[height]
+trait = "Height"
+ontology = "OBA_VT0001253"
+direction = "higher"
+build = "GRCh37"
+reference = "GCST90018959"
+url = "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90018001-GCST90019000/GCST90018959/GCST90018959_buildGRCh37.tsv.gz"
+md5 = "d24000ffd8d7a755db007e1676bc18dc"
+population = "European and East Asian"
+quantity = "Signed height association beta. Direction only, units not compared."
+model = "beta"
+analyses = ["primary", "coordinate"]
+[height.scores]
+PGS002980 = "overlap unknown"
+PGS002981 = "overlap unknown"
+PGS004119 = "source-related"

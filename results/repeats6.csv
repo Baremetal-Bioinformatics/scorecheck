@@ -1,0 +1,5 @@
+id,secondary_matched,distinct_source_rows,trait,source_rows,file_rows,matched_rows_with_reuse,matched_unique_ids,repeat,file_occurrences,source_occurrences,source_rows_for_repeat,repeat_matches
+PGS000862,30,30,Retinopathy,30,30,30,29,rs115523882,2,2,29|30,2
+PGS000177,638,637,MONO#,682,638,638,637,rs66650371,2,1,6366,2
+PGS000178,549,548,MONO%,591,549,548,547,rs2736100,2,1,4490,2
+PGS000181,761,760,MSCV,821,761,757,756,rs12740374,2,1,744,2
