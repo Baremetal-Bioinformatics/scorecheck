@@ -41,7 +41,7 @@ python3 -m unittest
 ruff check .
 ```
 
-Most tests use only the standard library. Tests that need NumPy or large local downloads are skipped when those are missing, so note any skips in your pull request. Reproducing older analyses may also need pandas or python-docx. The research log for each version lists what it used.
+GitHub runs both on every pull request. Most tests use only the standard library. Tests that need NumPy or large local downloads are skipped when those are missing, so note any skips in your pull request. Reproducing older analyses may also need pandas or python-docx. The research log for each version lists what it used.
 
 Keep each pull request to one change, add a test for any new behavior, and open an issue first if you want to change a decision rule.
 
