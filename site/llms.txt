@@ -1,9 +1,11 @@
 # Scorecheck
 
-Scorecheck checks the weight direction, genome build and structure of polygenic score files. It is in beta and open for validation. It is research software, not for clinical use. The files below are seven practice cases for reviewing score files. Download the kit or parse the static files. Paths are relative to this document. There is no submission API.
+Scorecheck checks the weight direction, genome build and structure of polygenic score files. It is in beta and open for validation. It is research software, not for clinical use. This page covers a lookup of published scores and seven practice cases for reviewing score files. Download the kit or parse the static files. Paths are relative to this document. There is no submission API.
 
 - [Source and documentation](https://github.com/Baremetal-Bioinformatics/scorecheck)
 - [Practice cases in the browser](review/index.html)
+- [Score lookup](scores/index.html): context and results for published scores. Add a score ID as the fragment, such as scores/#PGS000718
+- [Lookup data](scores/data/index.json): every score with one code per check. The full record is in scores/data/, in the file named after the first six characters of the ID, such as PGS000.json. A flag asks for a closer look and is not a finding of error
 
 - [Manifest](manifest.json): pinned files, SHA-256, runtime, tasks and commands
 - [Cases](kit/benchmark.json): versioned case inputs and permitted labels

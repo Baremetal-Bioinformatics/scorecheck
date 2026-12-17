@@ -21,4 +21,5 @@ FileBlind.html
 !/site/kit/finding.schema.json
 !/findings/*.json
 !/site/cases/*.json
+!/site/scores/data/*.json
 .wrangler/
