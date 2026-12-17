@@ -18,19 +18,22 @@ IGNORED = {
     for line in (SITE / ".assetsignore").read_text().splitlines()
     if line and not line.startswith("#")
 }
-# Scores the site may name. Extend this on purpose, not by accident.
+# Scores the written pages may name. Extend this on purpose, not by accident. The
+# lookup data covers every Catalog score and has its own tests in test_lookup.py.
 NAMED = {"PGS000718", "PGS004912"}
 
 
 def served():
     for p in sorted(SITE.rglob("*")):
         parts = p.relative_to(SITE).parts
-        if p.is_file() and p.name != ".assetsignore" and not IGNORED & set(parts):
+        if p.is_file() and p.name not in (".assetsignore", "_headers") and not IGNORED & set(parts):
             yield p
 
 
 def texts():
     for p in served():
+        if p.is_relative_to(SITE / "scores/data"):
+            continue
         if p.suffix == ".zip":
             with zipfile.ZipFile(p) as z:
                 for name in z.namelist():

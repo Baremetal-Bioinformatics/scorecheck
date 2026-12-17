@@ -1,0 +1,3 @@
+# During the beta, keep individual results out of search engines.
+/scores/*
+  X-Robots-Tag: noindex

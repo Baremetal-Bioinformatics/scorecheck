@@ -45,6 +45,8 @@ To check your own score you need a table of association results in the format of
 
 Some checks raised questions about individual scores. In five lipid scores from two studies, the weights point the opposite way to a large reference study, although the files match the papers' own tables. In two LDL scores, the positions match a different genome build from the one stated. We don't know the reason in either case, and the original scoring code could change how we read them. The [white paper](WHITEPAPER.md) sets out the evidence, other possible explanations and the limits of each check.
 
+You can [look up any score](https://scorecheck.baremetalbio.dev/scores/) to see where it came from and what we checked in its file.
+
 ## Help validate it
 
 AI agents did much of the analysis, coding and review so far. We need people to test the checks independently, and a result that shows a check doesn't work is as useful as one that shows it does. You can:
@@ -63,7 +65,7 @@ The [contributing guide](CONTRIBUTING.md) explains how. The [validation plan](VA
 | [USAGE.md](USAGE.md) | Detailed instructions |
 | [WHITEPAPER.md](WHITEPAPER.md) | Methods, results and limitations |
 | [results/](results) | Result tables behind the findings |
-| [site/](site) | Public web page, and an offline review kit with seven practice cases for people and AI agents |
+| [site/](site) | Public web page, the score lookup, and an offline review kit with seven practice cases for people and AI agents |
 | [findings/](findings) | Where reviewed findings are submitted |
 | `V04.md` to `V12.md` | Research log for each version, with steps to reproduce it |
 | `PROTOCOL*.md`, [VALIDATION.md](VALIDATION.md) | Study designs, including the independent validation still to be done |

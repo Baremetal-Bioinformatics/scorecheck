@@ -49,6 +49,7 @@ Keep each pull request to one change, add a test for any new behavior, and open 
 
 - **Frozen rules.** [results/rules10.csv](results/rules10.csv) records hashes of the 1.0 decision logic, including `prsqc.py`, `buildcheck.py` and `matching.py`. The tests fail if any of them change, even in formatting. A new rule needs a new version and manifest, with a comparison of the decisions that changed.
 - **The released review kit.** [site/manifest.json](site/manifest.json) lists the hash of each kit file. Changes need a new version in `portal8.py`. Leave the 1.0 archive as it is. You can edit the web pages freely: [site/index.html](site/index.html) by hand, and the practice page through `portal8.html`, followed by `python3 portal8.py`.
+- **The score lookup data.** `python3 lookup.py` builds `site/scores/data/` from the tables in `results/`. Edit those tables or the script, not the output. The script explains which Catalog files it needs.
 - **Past protocols and results.** Add a dated correction instead of rewriting them.
 
 ## Data rules

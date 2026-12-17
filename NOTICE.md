@@ -17,6 +17,8 @@ We don't redistribute scoring files or association datasets. The scripts downloa
 
 The tables in `results/` contain our own measurements: counts, hashes, comparisons and outcomes. Some also list the variant identifiers, positions or alleles needed to point to a specific observation, and a few quote individual source values. The `alleles-01` case in the review kit includes four variants from [Tian et al. (2024)](https://doi.org/10.1186/s13073-024-01355-y), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and reformatted.
 
+The score lookup in `site/scores/data/` also includes descriptions of each score from the [PGS Catalog](https://www.pgscatalog.org/), as released on 24 November 2026: traits, papers, methods, ancestry and license terms. If you use it, please cite the Catalog ([Lambert et al., 2024](https://doi.org/10.1038/s41588-024-01937-x)) and the paper behind each score.
+
 An early pilot archive, `Scorecheck-kit.zip`, held extracts from 256 scores and is not distributed. Scripts that replay the pilot look for it at `cache/Scorecheck-kit.zip`, and the tests that need it are skipped when it is absent. Current tools do not use it.
 
 ## No endorsement or warranty

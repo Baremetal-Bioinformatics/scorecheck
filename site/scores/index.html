@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Look up a score · Scorecheck</title>
+<meta name="description" content="Look up a published polygenic score to see its context and what Scorecheck has checked in its file. In beta and open for validation.">
+<link rel="canonical" href="https://scorecheck.baremetalbio.dev/scores/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scorecheck.baremetalbio.dev/scores/">
+<meta property="og:title" content="Look up a score · Scorecheck">
+<meta property="og:description" content="See a published score in context, and what Scorecheck has checked in its file. In beta and open for validation.">
+<link rel="stylesheet" href="../site.css">
+<link rel="preload" href="data/index.json" as="fetch" crossorigin>
+<script src="lookup.js" defer></script>
+</head>
+<body>
+<header>
+<a class="brand" href="../index.html"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" fill="#115d55" rx="10"/><path d="M9 11H24M9 19H18M9 27H14" stroke="#cff4df" stroke-width="3"/><path d="M18 24L23 29L33 16" stroke="#fbc278" stroke-width="3.5" fill="none"/></svg>Scorecheck <span class="beta">Beta</span></a>
+<nav><a href="index.html" aria-current="page">Look up a score</a><a href="../index.html#method">How it works</a><a href="../index.html#try">Get the tool</a><a href="../index.html#tested">Tests so far</a><a href="../index.html#validate">Help validate</a><a href="https://github.com/Baremetal-Bioinformatics/scorecheck">GitHub</a></nav>
+</header>
+<main class="page">
+<noscript><p class="status">This page needs JavaScript. You can also read the <a href="https://github.com/Baremetal-Bioinformatics/scorecheck/tree/main/results">result tables</a> directly.</p></noscript>
+
+<div id="find">
+<h1>Look up a score</h1>
+<p class="lead">Find a score in the PGS Catalog to see where it came from and what we've checked in its file.</p>
+<form id="form" role="search">
+<label class="title" for="q">Score ID, trait, author or paper title</label>
+<div class="search"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false"><button>Search</button></div>
+<label class="filter"><input id="only" type="checkbox">Only show scores we've assessed</label>
+</form>
+<p id="count" role="status"></p>
+<ul id="results" class="results" hidden></ul>
+<button id="more" class="more" type="button" hidden>Show more</button>
+
+<section id="cover" style="border:0;padding-bottom:0">
+<h2>What's covered so far</h2>
+<p>This is the PGS Catalog as released on 24 November 2026, with our results from 14 December 2026. We chose which scores to check, so don't read these numbers as error rates.</p>
+<div class="scroll"><table class="cover"><thead><tr><th scope="col">Check</th><th scope="col">Scores checked</th><th scope="col">No flag</th><th scope="col">Needs review</th><th scope="col">No answer</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="hint">A flag is a prompt to look closer, not a verdict on the score or the people who made it. <a href="../index.html#method">How the checks work</a></p>
+</section>
+</div>
+
+<article id="score" hidden></article>
+</main>
+<footer><span>Beta research software. Not for clinical use. Not affiliated with the PGS Catalog.</span><span>MIT license · <a href="https://github.com/Baremetal-Bioinformatics/scorecheck/blob/main/NOTICE.md">Third-party data</a> · <a href="https://baremetalbio.dev/">Baremetal Bioinformatics</a></span></footer>
+</body>
+</html>
